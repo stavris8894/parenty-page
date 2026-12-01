@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pl" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Parenty: Dziennik leków dla dzieci – Przypomnienia o dawkach &amp; dziennik gorączki</title>
+    <meta name="description" content="Parenty pomaga rodzicom i opiekunom pilnować dawek leków, gorączki, objawów i wizyt lekarskich dzieci — oraz synchronizować wszystko z bliskimi i żłobkiem, aby żadna dawka nie została pominięta ani podwojona." />
+    <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0817" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
+    <script>
+        // Apply a saved theme choice before first paint; otherwise the system setting applies
+        try {
+            const saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+    <meta name="apple-itunes-app" content="app-id=6757712692" />
+
+    <meta name="keywords" content="Parenty, Parenty app, medicine tracker, child medicine schedule, pediatric medication log, fever tracker, multi-caregiver sync, baby health tracker, infant fever log, daycare app for parents, daycare daily report" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href="https://parenty.uk/pl/" />
+    <link rel="alternate" hreflang="en" href="https://parenty.uk/" />
+    <link rel="alternate" hreflang="el" href="https://parenty.uk/el/" />
+    <link rel="alternate" hreflang="de" href="https://parenty.uk/de/" />
+    <link rel="alternate" hreflang="es" href="https://parenty.uk/es/" />
+    <link rel="alternate" hreflang="fr" href="https://parenty.uk/fr/" />
+    <link rel="alternate" hreflang="it" href="https://parenty.uk/it/" />
+    <link rel="alternate" hreflang="pt" href="https://parenty.uk/pt/" />
+    <link rel="alternate" hreflang="tr" href="https://parenty.uk/tr/" />
+    <link rel="alternate" hreflang="ar" href="https://parenty.uk/ar/" />
+    <link rel="alternate" hreflang="he" href="https://parenty.uk/he/" />
+    <link rel="alternate" hreflang="ru" href="https://parenty.uk/ru/" />
+    <link rel="alternate" hreflang="pl" href="https://parenty.uk/pl/" />
+    <link rel="alternate" hreflang="nl" href="https://parenty.uk/nl/" />
+    <link rel="alternate" hreflang="da" href="https://parenty.uk/da/" />
+    <link rel="alternate" hreflang="cs" href="https://parenty.uk/cs/" />
+    <link rel="alternate" hreflang="uk" href="https://parenty.uk/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://parenty.uk/" />
+    <link rel="icon" href="../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Parenty" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:locale:alternate" content="el_GR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="nl_NL" />
+    <meta property="og:locale:alternate" content="da_DK" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:url" content="https://parenty.uk/pl/" />
+    <meta property="og:title" content="Parenty – Leki i zdrowie dla całej rodziny" />
+    <meta property="og:description" content="Nie przegap żadnej dawki leku w rodzinie. Inteligentne przypomnienia, dziennik gorączki i synchronizacja między opiekunami." />
+    <meta property="og:image" content="https://parenty.uk/og-image.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Ekrany aplikacji Parenty pokazujące należne dawki leków i dziennik gorączki" />
+
+    <!-- Twitter / X Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Parenty – Leki i zdrowie dla całej rodziny" />
+    <meta name="twitter:description" content="Nie przegap żadnej dawki leku w rodzinie. Inteligentne przypomnienia, dziennik gorączki i synchronizacja między opiekunami." />
+    <meta name="twitter:image" content="https://parenty.uk/og-image.png" />
+    <meta name="twitter:image:alt" content="Ekrany aplikacji Parenty pokazujące należne dawki leków i dziennik gorączki" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://parenty.uk/#website",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "inLanguage": "pl",
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://parenty.uk/#organization",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "logo": "https://parenty.uk/logo.png",
+    "email": "info@parenty.uk",
+    "founder": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "sameAs": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "image": "https://parenty.uk/logo.png",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "HealthApplication",
+    "inLanguage": "pl",
+    "screenshot": [
+      "https://parenty.uk/screenshots/light/home.jpg",
+      "https://parenty.uk/screenshots/light/history.jpg",
+      "https://parenty.uk/screenshots/light/too-early.jpg",
+      "https://parenty.uk/screenshots/light/schedule.jpg"
+    ],
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "installUrl": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ],
+    "description": "Parenty zdejmuje stres z pilnowania leków u dzieci. Śledź harmonogramy dawek, gorączkę i ustępowanie objawów wspólnie ze wszystkimi opiekunami oraz obserwuj dzień dziecka w żłobku."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty – nigdy nie pomiń i nie podwój dawki",
+    "description": "Krótki przegląd Parenty: zapisz dawkę jednym dotknięciem, zobacz kto i kiedy ją podał, śledź gorączkę i udostępnij raport lekarzowi.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-ad.mp4",
+    "uploadDate": "2026-10-04T18:50:00+03:00",
+    "duration": "PT18S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty z Siri i asystentami Android",
+    "description": "Zapisuj dawki, sprawdzaj kolejny lek i notuj gorączkę bez użycia rąk z Siri na iPhone lub asystentem na Android.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-voice-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-voice-ad.mp4",
+    "uploadDate": "2026-10-09T08:46:00+03:00",
+    "duration": "PT30S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Jak działa synchronizacja między rodzicami i opiekunami?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Każde zalogowane konto ma darmową kopię zapasową w chmurze, dzięki czemu Twoje dane przetrwają zmianę telefonu i pozostaną zsynchronizowane na Twoich urządzeniach. Z Premium możesz zaprosić partnera, dziadków lub nianię po ich @nazwie użytkownika, a każda zapisana dawka od razu pojawi się na telefonach wszystkich członków rodziny."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Co zawiera plan darmowy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Śledzenie leków i dawek, przypomnienia, dziennik temperatury i objawów, jeden profil dziecka, jednego lekarza z dwiema wizytami oraz kopię zapasową w chmurze. Premium dodaje współdzielenie rodzinne, nielimitowane profile i lekarzy, raporty PDF, wykresy gorączki oraz ustawienia alarmów."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy mogę prowadzić profile kilku dzieci?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Każde dziecko ma własny profil oznaczony kolorem, a leki, temperatury, objawy i wizyty lekarskie można filtrować dla konkretnego dziecka. Plan darmowy obejmuje jeden profil dziecka, a Premium odblokowuje nielimitowaną liczbę profili."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy mój żłobek lub opiekunka mogą korzystać z Parenty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Mając Premium, zaproś żłobek lub opiekuna po nazwie użytkownika albo kodem QR, wybierz dzieci i czas dostępu, a następnie obserwuj dawki, posiłki i drzemki na żywo na ekranie Start. Opiekunowie nigdy nie widzą Twoich prywatnych wpisów ani notatek."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Czy mogę używać Parenty z Siri lub asystentem Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tak. Na iPhone powiedz do Siri np. „Zapisz Ibuprofen w Parenty” lub „Jaki lek jest następny w Parenty?” — bez żadnej konfiguracji. Na Android 16 i nowszych asystenci obsługujący akcje aplikacji mogą zapisywać dawki, temperaturę, wagę i wzrost oraz sprawdzać najbliższe leki. Parenty nadal ostrzega przed zbyt wczesną dawką, a wszystko synchronizuje się z rodziną jak zwykle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Jak usunąć swoje konto?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Przejdź do ustawień profilu i wybierz Usuń konto. Twoje konto wraz z danymi w chmurze zostanie trwale usunięte."
+        }
+      }
+    ]
+  }
+]
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+    <!-- Icon sprite (Lucide, ISC licence) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+        <symbol id="i-steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+        <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+        <symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.7"/></symbol>
+        <symbol id="i-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-14 69.5-34.3z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.7c18.1-10.5 18.1-49.7-1.2-60.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></symbol>
+    </svg>
+
+    <!-- Unified Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="nav-start">
+                <a href="./" class="brand">
+                    <img src="../logo.png" alt="" width="34" height="34" />
+                    <span>Parenty</span>
+                </a>
+                <nav class="mode-switch" aria-label="Dla kogo jest Parenty?">
+                    <a href="./" data-audience="families" aria-current="page">Dla rodzin</a>
+                    <a href="daycare.html" data-audience="daycares">Dla żłobków</a>
+                </nav>
+            </div>
+
+            <nav class="site-nav" aria-label="Główna nawigacja">
+                <ul class="nav-links">
+                    <li><a href="#features">Funkcje</a></li>
+                    <li><a href="#pricing">Cennik</a></li>
+                    <li><a href="#support">FAQ</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="popover-wrap">
+                    <button class="icon-btn lang-btn" type="button" popovertarget="lang-popover" popovertargetaction="toggle" aria-label="Język" aria-controls="lang-popover">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span class="lang-code" translate="no">PL</span>
+                    </button>
+                    <nav id="lang-popover" class="nav-popover lang-popover" popover="auto" aria-label="Język" translate="no">
+                        <a hreflang="en" lang="en" href="../">English</a>
+                        <a hreflang="el" lang="el" href="../el/">Ελληνικά</a>
+                        <a hreflang="de" lang="de" href="../de/">Deutsch</a>
+                        <a hreflang="es" lang="es" href="../es/">Español</a>
+                        <a hreflang="fr" lang="fr" href="../fr/">Français</a>
+                        <a hreflang="it" lang="it" href="../it/">Italiano</a>
+                        <a hreflang="pt" lang="pt" href="../pt/">Português</a>
+                        <a hreflang="tr" lang="tr" href="../tr/">Türkçe</a>
+                        <a hreflang="ar" lang="ar" href="../ar/">العربية</a>
+                        <a hreflang="he" lang="he" href="../he/">עברית</a>
+                        <a hreflang="ru" lang="ru" href="../ru/">Русский</a>
+                        <a hreflang="pl" lang="pl" href="../pl/" aria-current="page">Polski</a>
+                        <a hreflang="nl" lang="nl" href="../nl/">Nederlands</a>
+                        <a hreflang="da" lang="da" href="../da/">Dansk</a>
+                        <a hreflang="cs" lang="cs" href="../cs/">Čeština</a>
+                        <a hreflang="uk" lang="uk" href="../uk/">Українська</a>
+                    </nav>
+                </div>
+
+                <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Przełącz na motyw ciemny">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+
+                <a href="#download" class="btn nav-cta">Pobierz</a>
+
+                <div class="popover-wrap mobile-menu-wrap">
+                    <button class="icon-btn menu-toggle" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-label="Menu" aria-controls="mobile-nav">
+                        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                    </button>
+                    <nav id="mobile-nav" class="nav-popover mobile-popover" popover="auto" aria-label="Menu">
+                        <a href="#features">Funkcje</a>
+                        <a href="#pricing">Cennik</a>
+                        <a href="#support">FAQ</a>
+                        <a href="#download" class="btn">Pobierz</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="download">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Dla rodzin</span>
+                    <h1>Nigdy nie pomiń — i nie podwój — <span class="accent">dawki.</span></h1>
+                    <p class="hero-sub">Pilnuj leków, gorączki i wizyt lekarskich dzieci w jednej spokojnej aplikacji — synchronizowanej na żywo między rodzicami, opiekunami i żłobkiem.</p>
+
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Pobierz Parenty w App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Pobierz w</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Pobierz Parenty w Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Pobierz z</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta-row">
+                        <p class="hero-meta">Darmowe pobieranie · iPhone, iPad &amp; Android · 16 języków</p>
+                        <div class="popover-wrap qr-wrap">
+                            <button class="qr-trigger" type="button" popovertarget="qr-popover" popovertargetaction="toggle" aria-controls="qr-popover">
+                                <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+                                Zeskanuj QR
+                            </button>
+                            <div id="qr-popover" class="nav-popover qr-popover" popover="auto">
+                                <span class="qr-tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><path stroke="#000000" d="M0 0.5h7m1 0h1m2 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m2 0h4m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h5m5 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m4 0h1M0 8.5h1m3 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1M1 9.5h2m1 0h2m2 0h1m3 0h4m4 0h2m1 0h1M1 10.5h3m1 0h4m1 0h1m2 0h3m1 0h1m3 0h2M0 11.5h1m3 0h1m4 0h1m1 0h1m2 0h3m5 0h2M3 12.5h5m1 0h3m3 0h4m2 0h4M0 13.5h3m1 0h2m6 0h6m2 0h1m2 0h1M4 14.5h3m1 0h1m1 0h3m1 0h4m1 0h4M2 15.5h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h4m1 0h2M0 16.5h9m1 0h1m1 0h1m3 0h7M8 17.5h1m1 0h1m2 0h1m1 0h2m3 0h1M0 18.5h7m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1M0 19.5h1m5 0h1m5 0h1m3 0h1m3 0h5M0 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h9M0 21.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m2 0h3M0 22.5h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h2m2 0h1m1 0h1M0 23.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M0 24.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3"/></svg></span>
+                                <p><strong>Jesteś na komputerze?</strong><br>Zeskanuj aparatem telefonu, aby pobrać Parenty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="phone video-phone" id="watch">
+                        <video src="../video/parenty-ad.mp4" poster="../video/parenty-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Film promocyjny aplikacji Parenty"></video>
+                        <button class="video-sound" type="button" aria-label="Włącz dźwięk" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof strip -->
+        <section class="proof" aria-label="Dlaczego rodzice ufają Parenty">
+            <ul class="container proof-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Darmowe pobieranie</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Zero reklam, na zawsze</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Nigdy nie sprzedajemy Twoich danych</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Blokada Face ID lub odciskiem palca</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>16 języków</li>
+            </ul>
+        </section>
+
+        <!-- Spotlight: double-dose guard -->
+        <section class="spotlight" id="dose-check">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Spokój ducha</span>
+                    <h2>Koniec z podwójnymi dawkami o 3&nbsp;w nocy.</h2>
+                    <p>Zmęczenie i niepewność, czy to już pora? Parenty ostrzeże Cię, jeśli na kolejną dawkę jest za wcześnie, i pokaże dokładnie, kiedy można ją podać.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Przypomnienia co kilka godzin, o stałych porach lub jako głośne alarmy</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ostrzeżenie przed zbyt wczesnym podaniem dawki</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Zaległe, w trakcie i zakończone — na jeden rzut oka</li>
+                    </ul>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/too-early.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/too-early.jpg" alt="Ekran zapisywania dawki z ostrzeżeniem, że na kolejną dawkę jest jeszcze za wcześnie" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: family sync -->
+        <section class="spotlight reverse" id="sync">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Synchronizacja rodzinna</span>
+                    <h2>„Czy ktoś już podał jej lek?”</h2>
+                    <p>Nie musisz już pytać. Każda zapisana dawka od razu pojawia się na wszystkich telefonach w rodzinie — z informacją, kto i kiedy ją podał.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Zaproś partnera, dziadków lub nianię po @nazwie użytkownika</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sprawdź w historii, kto podał każdą dawkę</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Wszystkie telefony aktualizują się natychmiast</li>
+                    </ul>
+                    <p class="note">Kopia zapasowa w chmurze jest darmowa dla każdego. Współdzielenie z rodziną to funkcja Premium.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/history.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/history.jpg" alt="Historia dawek pokazująca, które dawki podała Maria" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: voice (Siri / Android assistants) -->
+        <section class="spotlight" id="voice">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Bez użycia rąk</span>
+                    <h2>Dziecko na rękach? Po prostu powiedz.</h2>
+                    <p>Zapisz dawkę lub gorączkę bez odblokowywania telefonu i otwierania aplikacji. Powiedz to Siri na iPhone albo asystentowi na Android, a Parenty od razu udostępni wpis rodzinie.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>„Zapisz Ibuprofen w Parenty”</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>„Jaki lek jest następny w Parenty?”</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Zapisuj gorączkę, wagę i wzrost oraz sprawdzaj ostatnią dawkę</li>
+                    </ul>
+                    <p class="note">Siri działa bez żadnej konfiguracji. Na Android współpracuje z asystentami obsługującymi akcje aplikacji od Android 16.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone video-phone">
+                        <video src="../video/parenty-voice-ad.mp4" poster="../video/parenty-voice-ad-poster.jpg" muted loop playsinline preload="none" aria-label="Film o poleceniach głosowych Parenty: zapisywanie dawki przez Siri i gorączki przez asystenta Android"></video>
+                        <button class="video-sound" type="button" aria-label="Włącz dźwięk" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (6 focused cards, 3x2 grid) -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Wszystko w jednym spokojnym miejscu</h2>
+                    <p>Stworzone z myślą o zmęczonych rodzicach: duże, czytelne i szybkie w obsłudze w dzień i w nocy.</p>
+                </div>
+                <div class="features-grid three-col">
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></div>
+                        <h3>Gorączka &amp; objawy</h3>
+                        <p>Zapisuj temperaturę w °C lub °F oraz objawy w skali 1–5 wraz z notatkami i godziną.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg></div>
+                        <h3>Rozwój &amp; wykresy</h3>
+                        <p>Waga i wzrost dla każdego dziecka z siatkami centylowymi WHO.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-steth"/></svg></div>
+                        <h3>Lekarze &amp; wizyty</h3>
+                        <p>Kontakt do pediatry pod ręką. Zapisuj wizyty i kontrole oraz dodawaj je do kalendarza.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+                        <h3>Raporty PDF &amp; CSV</h3>
+                        <p>Udostępnij lekarzowi lub na SOR przejrzyste podsumowanie dawek, temperatur, objawów i wizyt.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-baby"/></svg></div>
+                        <h3>Każde dziecko</h3>
+                        <p>Oznaczone kolorami profile dla każdego dziecka z filtrami według daty, dziecka i osoby wpisującej.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tablet"/></svg></div>
+                        <h3>Widżety &amp; iPad</h3>
+                        <p>Zapisz dawkę z ekranu głównego, śledź odliczanie na ekranie blokady lub korzystaj z widoku bocznego na iPad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots (3 unique screens, no duplicates from Spotlights) -->
+        <section class="screens" id="screens">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Zobacz Parenty w akcji</h2>
+                    <p>Jasny lub ciemny — dopasowuje się do Twojego telefonu.</p>
+                </div>
+                <div class="screens-grid">
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/home.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/home.jpg" alt="Ekran główny z należnymi lekami dla Emmy" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Każda dawka na jeden rzut oka</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/schedule.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/schedule.jpg" alt="Ekran dodawania leku z podglądem osi czasu dawek" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Ustaw harmonogram w kilka sekund</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/symptoms.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/symptoms.jpg" alt="Ekran objawów z listą pomiarów temperatury" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Śledź przebieg gorączki w czasie</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Single Daycare Cross-Promo Band -->
+        <section class="daycare-callout" id="daycare">
+            <div class="container">
+                <div class="callout-card">
+                    <div class="callout-body">
+                        <span class="eyebrow">Tryb żłobka</span>
+                        <h2>Bądź na bieżąco także ze żłobkiem.</h2>
+                        <p>Zaproś żłobek, nianię lub dziadków dla wybranych dzieci i na określony czas. Opiekunowie zapisują dawki, posiłki i drzemki, a Ty widzisz oś czasu dzisiejszego dnia na żywo — bez udostępniania prywatnych wpisów.</p>
+                    </div>
+                    <a class="btn callout-btn" href="daycare.html">Poznaj Parenty dla żłobków<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review -->
+        <section class="review" aria-label="Co mówią rodzice">
+            <div class="container">
+                <figure class="review-card">
+                    <div class="review-stars" role="img" aria-label="5 na 5 gwiazdek">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>„Przetestowałam wiele aplikacji do pilnowania leków, szukając takiej, która jasno pokazuje, kiedy lek był ostatnio podany i kiedy przypada kolejna dawka. Po sprawdzeniu prawie 20 trafiłam na Parenty — to dokładnie to, czego szukałam. Autor jest też niezwykle otwarty na sugestie i szybko reaguje.”</p>
+                    </blockquote>
+                    <figcaption><strong>Carolyn Johnson</strong> · opinia w Google Play</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Pricing (2 focused family plans + compact Daycare banner) -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Darmowe na start. Premium do współdzielenia.</h2>
+                    <p>Wszystko, czego potrzebujesz dla jednego dziecka, jest bezpłatne. Przejdź na Premium, aby synchronizować dane na żywo z rodziną i żłobkiem.</p>
+                </div>
+                <div class="plans two">
+                    <div class="plan">
+                        <h3>Darmowy</h3>
+                        <p class="plan-price">Darmowy na zawsze</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Harmonogramy leków, przypomnienia i kontrola odstępów między dawkami</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Dziennik temperatury i objawów</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 profil dziecka</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 lekarz i 2 wizyty</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kopia zapasowa w chmurze na Twoich urządzeniach</li>
+                        </ul>
+                    </div>
+                    <div class="plan premium">
+                        <h3>Premium</h3>
+                        <p class="plan-price">Miesięcznie lub jednorazowy zakup dożywotni</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Wszystko z planu Darmowego</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Współdzielenie z partnerem, rodziną i opiekunami — synchronizacja na żywo</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Nielimitowana liczba dzieci, lekarzy i wizyt</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Raporty PDF i wykresy gorączki</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ustawienia głośnych alarmów</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Zapraszanie żłobka i podgląd dnia dziecka</li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="pricing-banner" href="daycare.html#pricing">
+                    <span class="pricing-banner-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+                    <span class="pricing-banner-text"><strong>Prowadzisz żłobek lub opiekujesz się dziećmi?</strong> Darmowe dla 1 rodziny albo 9,99 €/mies. bez limitu rodzin.</span>
+                    <span class="pricing-banner-cta">Zobacz plan dla żłobków<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+                <p class="pricing-note">Aplikacja pokazuje ceny w Twojej lokalnej walucie.</p>
+            </div>
+        </section>
+
+        <!-- FAQ & Support (6 focused Q&As) -->
+        <section class="faq" id="support" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faq-heading">Pytania &amp; wsparcie</h2>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Jak działa synchronizacja między rodzicami i opiekunami?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Każde zalogowane konto ma darmową kopię zapasową w chmurze, dzięki czemu Twoje dane przetrwają zmianę telefonu i pozostaną zsynchronizowane na Twoich urządzeniach. Z Premium możesz zaprosić partnera, dziadków lub nianię po ich @nazwie użytkownika, a każda zapisana dawka od razu pojawi się na telefonach wszystkich członków rodziny.</p>
+                    </details>
+                    <details>
+                        <summary>Co zawiera plan darmowy?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Śledzenie leków i dawek, przypomnienia, dziennik temperatury i objawów, jeden profil dziecka, jednego lekarza z dwiema wizytami oraz kopię zapasową w chmurze. Premium dodaje współdzielenie rodzinne, nielimitowane profile i lekarzy, raporty PDF, wykresy gorączki oraz ustawienia alarmów.</p>
+                    </details>
+                    <details>
+                        <summary>Czy mogę prowadzić profile kilku dzieci?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Tak. Każde dziecko ma własny profil oznaczony kolorem, a leki, temperatury, objawy i wizyty lekarskie można filtrować dla konkretnego dziecka. Plan darmowy obejmuje jeden profil dziecka, a Premium odblokowuje nielimitowaną liczbę profili.</p>
+                    </details>
+                    <details>
+                        <summary>Czy mój żłobek lub opiekunka mogą korzystać z Parenty?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Tak. Mając Premium, zaproś żłobek lub opiekuna po nazwie użytkownika albo kodem QR, wybierz dzieci i czas dostępu, a następnie obserwuj dawki, posiłki i drzemki na żywo na ekranie Start. Opiekunowie nigdy nie widzą Twoich prywatnych wpisów ani notatek.</p>
+                    </details>
+                    <details>
+                        <summary>Czy mogę używać Parenty z Siri lub asystentem Android?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Tak. Na iPhone powiedz do Siri np. „Zapisz Ibuprofen w Parenty” lub „Jaki lek jest następny w Parenty?” — bez żadnej konfiguracji. Na Android 16 i nowszych asystenci obsługujący akcje aplikacji mogą zapisywać dawki, temperaturę, wagę i wzrost oraz sprawdzać najbliższe leki. Parenty nadal ostrzega przed zbyt wczesną dawką, a wszystko synchronizuje się z rodziną jak zwykle.</p>
+                    </details>
+                    <details>
+                        <summary>Jak usunąć swoje konto?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Przejdź do ustawień profilu i wybierz Usuń konto. Twoje konto wraz z danymi w chmurze zostanie trwale usunięte.</p>
+                    </details>
+                </div>
+                <p class="faq-contact">Potrzebujesz pomocy? Napisz na <a href="mailto:info@parenty.uk">info@parenty.uk</a></p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <img src="../logo.png" alt="" width="64" height="64" />
+                    <h2>Spokojna opieka, <span>nawet o 3&nbsp;w nocy.</span></h2>
+                    <p>Darmowe pobieranie na iPhone i Android.</p>
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Pobierz Parenty w App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Pobierz w</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Pobierz Parenty w Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Pobierz z</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Phones: a download bar that appears after the hero and hides at the closing call to action -->
+    <a class="sticky-get" href="../get.html">
+        <img src="../logo.png" alt="" width="32" height="32" />
+        <span><strong>Parenty</strong>Za darmo na iPhone i Android</span>
+        <span class="btn">Pobierz aplikację</span>
+    </a>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© <span id="year"></span> Parenty · Autor: Stavros Georgiou</p>
+            <nav aria-label="Stopka">
+                <a href="daycare.html">Parenty dla żłobków</a>
+                <a href="#features">Funkcje</a>
+                <a href="#pricing">Cennik</a>
+                <a href="#support">Wsparcie</a>
+                <a href="../privacy.html">Polityka prywatności</a>
+                <a href="../terms.html">Regulamin</a>
+                <button type="button" class="footer-link-btn" data-cookie-settings>Ustawienia plików cookie</button>
+            </nav>
+        </div>
+    </footer>
+
+    <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Preferencje plików cookie" hidden>
+        <p class="cookie-banner-text">Używamy opcjonalnych plików cookie do analityki i pomiaru reklam, aby zrozumieć, jak odwiedzający korzystają ze strony. <a href="../privacy.html">Polityka prywatności</a></p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Odrzuć</button>
+            <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Akceptuj</button>
+        </div>
+    </aside>
+
+    <script type="module">
+        if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+            import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+        }
+    </script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Theme toggle: the visitor's saved choice wins over the system setting
+        const themeToggle = document.getElementById("themeToggle");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        const darkSources = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
+        const applyTheme = () => {
+            const dark = (document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+            darkSources.forEach((source) => source.media = dark ? "all" : "not all");
+            document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.content = dark ? "#0d0817" : "#faf8ff");
+            themeToggle.querySelector(".icon-sun").style.display = dark ? "" : "none";
+            themeToggle.querySelector(".icon-moon").style.display = dark ? "none" : "";
+            themeToggle.setAttribute("aria-label", dark ? "Przełącz na motyw jasny" : "Przełącz na motyw ciemny");
+        };
+        themeToggle.addEventListener("click", () => {
+            const next = themeToggle.getAttribute("aria-label") === "Przełącz na motyw jasny" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            applyTheme();
+        });
+        systemDark.addEventListener("change", applyTheme);
+        applyTheme();
+
+        // Close mobile popover when tapping an in-page link
+        const mobileNav = document.getElementById("mobile-nav");
+        if (mobileNav) {
+            mobileNav.addEventListener("click", (event) => {
+                if (event.target.closest("a") && typeof mobileNav.hidePopover === "function") {
+                    mobileNav.hidePopover();
+                }
+            });
+        }
+
+        // Promo videos: play while on screen (not with reduced motion), one with sound at a time
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const players = [...document.querySelectorAll(".video-phone")].map((box) => ({
+            video: box.querySelector("video"),
+            button: box.querySelector(".video-sound"),
+        }));
+        const setMuted = ({ video, button }, muted) => {
+            video.muted = muted;
+            button.querySelector("use").setAttribute("href", muted ? "#i-muted" : "#i-sound");
+            button.setAttribute("aria-label", muted ? "Włącz dźwięk" : "Wyłącz dźwięk");
+            button.setAttribute("aria-pressed", String(!muted));
+        };
+        players.forEach((player) => {
+            const { video, button } = player;
+            if (reducedMotion) {
+                video.removeAttribute("autoplay");
+                video.pause();
+                video.controls = true;
+            }
+            button.addEventListener("click", () => {
+                const muted = !video.muted;
+                if (!muted) players.forEach((other) => other !== player && setMuted(other, true));
+                setMuted(player, muted);
+                if (!muted) video.play();
+            });
+        });
+        if (!reducedMotion && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (isIntersecting) target.play().catch(() => {});
+                    else target.pause();
+                });
+            }, { threshold: 0.4 });
+            players.forEach(({ video }) => observer.observe(video));
+        }
+
+        // Phones: show the download bar once the hero's store buttons scroll away, hide it at the closing call to action
+        const stickyGet = document.querySelector(".sticky-get");
+        if (stickyGet && "IntersectionObserver" in window) {
+            const seen = new Map();
+            const watched = [document.querySelector(".hero .store-buttons"), document.querySelector(".cta"), document.querySelector("footer")];
+            const stickyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => seen.set(target, isIntersecting));
+                const heroGone = seen.get(watched[0]) === false && watched[0].getBoundingClientRect().top < 0;
+                stickyGet.classList.toggle("show", heroGone && !seen.get(watched[1]) && !seen.get(watched[2]));
+            });
+            watched.forEach((el) => stickyObserver.observe(el));
+        }
+    </script>
+</body>
+</html>

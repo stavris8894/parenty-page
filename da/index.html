@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="da" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Parenty: Medicinoversigt til børn – Dosispåmindelser &amp; feberlog</title>
+    <meta name="description" content="Parenty hjælper forældre og omsorgspersoner med at holde styr på børns medicindoser, feber, symptomer og lægebesøg — og holder alle synkroniseret, inklusiv daginstitutionen, så ingen dosis bliver glemt eller givet dobbelt." />
+    <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0817" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
+    <script>
+        // Apply a saved theme choice before first paint; otherwise the system setting applies
+        try {
+            const saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+    <meta name="apple-itunes-app" content="app-id=6757712692" />
+
+    <meta name="keywords" content="Parenty, Parenty app, medicine tracker, child medicine schedule, pediatric medication log, fever tracker, multi-caregiver sync, baby health tracker, infant fever log, daycare app for parents, daycare daily report" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href="https://parenty.uk/da/" />
+    <link rel="alternate" hreflang="en" href="https://parenty.uk/" />
+    <link rel="alternate" hreflang="el" href="https://parenty.uk/el/" />
+    <link rel="alternate" hreflang="de" href="https://parenty.uk/de/" />
+    <link rel="alternate" hreflang="es" href="https://parenty.uk/es/" />
+    <link rel="alternate" hreflang="fr" href="https://parenty.uk/fr/" />
+    <link rel="alternate" hreflang="it" href="https://parenty.uk/it/" />
+    <link rel="alternate" hreflang="pt" href="https://parenty.uk/pt/" />
+    <link rel="alternate" hreflang="tr" href="https://parenty.uk/tr/" />
+    <link rel="alternate" hreflang="ar" href="https://parenty.uk/ar/" />
+    <link rel="alternate" hreflang="he" href="https://parenty.uk/he/" />
+    <link rel="alternate" hreflang="ru" href="https://parenty.uk/ru/" />
+    <link rel="alternate" hreflang="pl" href="https://parenty.uk/pl/" />
+    <link rel="alternate" hreflang="nl" href="https://parenty.uk/nl/" />
+    <link rel="alternate" hreflang="da" href="https://parenty.uk/da/" />
+    <link rel="alternate" hreflang="cs" href="https://parenty.uk/cs/" />
+    <link rel="alternate" hreflang="uk" href="https://parenty.uk/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://parenty.uk/" />
+    <link rel="icon" href="../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Parenty" />
+    <meta property="og:locale" content="da_DK" />
+    <meta property="og:locale:alternate" content="el_GR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="nl_NL" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="uk_UA" />
+    <meta property="og:url" content="https://parenty.uk/da/" />
+    <meta property="og:title" content="Parenty – Medicin- og helbredsoversigt til familien" />
+    <meta property="og:description" content="Glem aldrig en medicindosis i familien. Smarte påmindelser, feberlog og synkronisering mellem omsorgspersoner." />
+    <meta property="og:image" content="https://parenty.uk/og-image.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Skærmbilleder fra Parenty-appen, der viser planlagte medicindoser og en feberlog" />
+
+    <!-- Twitter / X Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Parenty – Medicin- og helbredsoversigt til familien" />
+    <meta name="twitter:description" content="Glem aldrig en medicindosis i familien. Smarte påmindelser, feberlog og synkronisering mellem omsorgspersoner." />
+    <meta name="twitter:image" content="https://parenty.uk/og-image.png" />
+    <meta name="twitter:image:alt" content="Skærmbilleder fra Parenty-appen, der viser planlagte medicindoser og en feberlog" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://parenty.uk/#website",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "inLanguage": "da",
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://parenty.uk/#organization",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "logo": "https://parenty.uk/logo.png",
+    "email": "info@parenty.uk",
+    "founder": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "sameAs": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "image": "https://parenty.uk/logo.png",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "HealthApplication",
+    "inLanguage": "da",
+    "screenshot": [
+      "https://parenty.uk/screenshots/light/home.jpg",
+      "https://parenty.uk/screenshots/light/history.jpg",
+      "https://parenty.uk/screenshots/light/too-early.jpg",
+      "https://parenty.uk/screenshots/light/schedule.jpg"
+    ],
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "installUrl": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ],
+    "description": "Parenty fjerner stressen fra børns medicinhåndtering. Følg dosisplaner, febertemperaturer og bedring af symptomer på tværs af hele familien, og følg dit barns dag i daginstitutionen."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty – glem eller fordobbel aldrig en dosis",
+    "description": "En kort rundvisning i Parenty: registrer en dosis med ét tryk, se hvem der gav den og hvornår, følg feber og del en rapport med lægen med ét tryk.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-ad.mp4",
+    "uploadDate": "2026-10-04T18:50:00+03:00",
+    "duration": "PT18S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty med Siri og Android-assistenter",
+    "description": "Registrer en dosis, spørg hvad der skal gives næste gang, og registrer feber håndfrit med Siri på iPhone eller en assistent på Android.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-voice-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-voice-ad.mp4",
+    "uploadDate": "2026-10-09T08:46:00+03:00",
+    "duration": "PT30S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Hvordan fungerer synkronisering mellem forældre og omsorgspersoner?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hver konto, der er logget ind, sikkerhedskopieres gratis i skyen, så dine data bevares ved ny telefon og holdes opdateret på tværs af dine egne enheder. Med Premium kan du invitere din partner, bedsteforældre eller en barnepige med deres @brugernavn, og hver dosis de registrerer vises på alles telefoner med det samme."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hvad er inkluderet gratis?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Medicin- og dosissporing, påmindelser, temperatur- og symptomlog, én barneprofil, én læge med to besøg samt sikkerhedskopi i skyen. Premium tilføjer familiedeling, ubegrænsede profiler og læger, PDF-rapporter, febergrafer og alarmindstillinger."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan jeg administrere flere børn?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Hvert barn får sin egen farvekodede profil, og du kan filtrere medicin, temperaturer, symptomer og lægebesøg pr. barn. Den gratis plan inkluderer én barneprofil; Premium låser op for ubegrænsede profiler."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan min daginstitution eller barnepige bruge Parenty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Med Premium kan du invitere din daginstitution eller barnepige med brugernavn eller QR-kode, vælge hvilke børn de kan se og hvor længe, og følge doser, måltider og lure live på Hjem. De ser aldrig jeres private familieregistreringer eller noter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kan jeg bruge Parenty med Siri eller min Android-assistent?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. På iPhone kan du sige ting som “Registrer Ibuprofen i Parenty” eller “Hvilken medicin skal gives næste gang i Parenty?” til Siri helt uden opsætning. På Android 16 og nyere kan assistenter, der understøtter app-handlinger, registrere doser, temperaturer, vægt og højde samt tjekke, hvad der skal gives. Parenty advarer dig stadig, hvis det er for tidligt til en dosis, og alt deles med familien som normalt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hvordan sletter jeg min konto?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gå til profilindstillinger og vælg Slet konto. Din konto og dine data i skyen bliver fjernet."
+        }
+      }
+    ]
+  }
+]
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+    <!-- Icon sprite (Lucide, ISC licence) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+        <symbol id="i-steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+        <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+        <symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.7"/></symbol>
+        <symbol id="i-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-14 69.5-34.3z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.7c18.1-10.5 18.1-49.7-1.2-60.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></symbol>
+    </svg>
+
+    <!-- Unified Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="nav-start">
+                <a href="./" class="brand">
+                    <img src="../logo.png" alt="" width="34" height="34" />
+                    <span>Parenty</span>
+                </a>
+                <nav class="mode-switch" aria-label="Hvem er Parenty til?">
+                    <a href="./" data-audience="families" aria-current="page">Familier</a>
+                    <a href="daycare.html" data-audience="daycares">Daginstitutioner</a>
+                </nav>
+            </div>
+
+            <nav class="site-nav" aria-label="Primær">
+                <ul class="nav-links">
+                    <li><a href="#features">Funktioner</a></li>
+                    <li><a href="#pricing">Priser</a></li>
+                    <li><a href="#support">Ofte stillede spørgsmål</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="popover-wrap">
+                    <button class="icon-btn lang-btn" type="button" popovertarget="lang-popover" popovertargetaction="toggle" aria-label="Sprog" aria-controls="lang-popover">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span class="lang-code" translate="no">DA</span>
+                    </button>
+                    <nav id="lang-popover" class="nav-popover lang-popover" popover="auto" aria-label="Sprog" translate="no">
+                        <a hreflang="en" lang="en" href="../">English</a>
+                        <a hreflang="el" lang="el" href="../el/">Ελληνικά</a>
+                        <a hreflang="de" lang="de" href="../de/">Deutsch</a>
+                        <a hreflang="es" lang="es" href="../es/">Español</a>
+                        <a hreflang="fr" lang="fr" href="../fr/">Français</a>
+                        <a hreflang="it" lang="it" href="../it/">Italiano</a>
+                        <a hreflang="pt" lang="pt" href="../pt/">Português</a>
+                        <a hreflang="tr" lang="tr" href="../tr/">Türkçe</a>
+                        <a hreflang="ar" lang="ar" href="../ar/">العربية</a>
+                        <a hreflang="he" lang="he" href="../he/">עברית</a>
+                        <a hreflang="ru" lang="ru" href="../ru/">Русский</a>
+                        <a hreflang="pl" lang="pl" href="../pl/">Polski</a>
+                        <a hreflang="nl" lang="nl" href="../nl/">Nederlands</a>
+                        <a hreflang="da" lang="da" href="../da/" aria-current="page">Dansk</a>
+                        <a hreflang="cs" lang="cs" href="../cs/">Čeština</a>
+                        <a hreflang="uk" lang="uk" href="../uk/">Українська</a>
+                    </nav>
+                </div>
+
+                <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Skift til mørkt tema">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+
+                <a href="#download" class="btn nav-cta">Hent</a>
+
+                <div class="popover-wrap mobile-menu-wrap">
+                    <button class="icon-btn menu-toggle" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-label="Menu" aria-controls="mobile-nav">
+                        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                    </button>
+                    <nav id="mobile-nav" class="nav-popover mobile-popover" popover="auto" aria-label="Menu">
+                        <a href="#features">Funktioner</a>
+                        <a href="#pricing">Priser</a>
+                        <a href="#support">Ofte stillede spørgsmål</a>
+                        <a href="#download" class="btn">Hent</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="download">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Til familier</span>
+                    <h1>Glem aldrig — og fordobbel aldrig — <span class="accent">en dosis.</span></h1>
+                    <p class="hero-sub">Hold styr på dine børns medicin, feber og lægebesøg i én rolig app — synkroniseret i realtid mellem forældre, omsorgspersoner og daginstitution.</p>
+
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Hent Parenty i App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Hent i</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Hent Parenty på Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Hent den på</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta-row">
+                        <p class="hero-meta">Gratis at hente · iPhone, iPad &amp; Android · 16 sprog</p>
+                        <div class="popover-wrap qr-wrap">
+                            <button class="qr-trigger" type="button" popovertarget="qr-popover" popovertargetaction="toggle" aria-controls="qr-popover">
+                                <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+                                Scan QR
+                            </button>
+                            <div id="qr-popover" class="nav-popover qr-popover" popover="auto">
+                                <span class="qr-tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><path stroke="#000000" d="M0 0.5h7m1 0h1m2 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m2 0h4m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h5m5 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m4 0h1M0 8.5h1m3 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1M1 9.5h2m1 0h2m2 0h1m3 0h4m4 0h2m1 0h1M1 10.5h3m1 0h4m1 0h1m2 0h3m1 0h1m3 0h2M0 11.5h1m3 0h1m4 0h1m1 0h1m2 0h3m5 0h2M3 12.5h5m1 0h3m3 0h4m2 0h4M0 13.5h3m1 0h2m6 0h6m2 0h1m2 0h1M4 14.5h3m1 0h1m1 0h3m1 0h4m1 0h4M2 15.5h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h4m1 0h2M0 16.5h9m1 0h1m1 0h1m3 0h7M8 17.5h1m1 0h1m2 0h1m1 0h2m3 0h1M0 18.5h7m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1M0 19.5h1m5 0h1m5 0h1m3 0h1m3 0h5M0 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h9M0 21.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m2 0h3M0 22.5h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h2m2 0h1m1 0h1M0 23.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M0 24.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3"/></svg></span>
+                                <p><strong>Sidder du ved computeren?</strong><br>Scan med telefonens kamera for at hente Parenty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="phone video-phone" id="watch">
+                        <video src="../video/parenty-ad.mp4" poster="../video/parenty-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Præsentationsvideo for Parenty-appen"></video>
+                        <button class="video-sound" type="button" aria-label="Slå lyd til" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof strip -->
+        <section class="proof" aria-label="Derfor stoler forældre på Parenty">
+            <ul class="container proof-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gratis at hente</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ingen reklamer, nogensinde</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Vi sælger aldrig dine data</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Lås med Face ID eller fingeraftryk</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>16 sprog</li>
+            </ul>
+        </section>
+
+        <!-- Spotlight: double-dose guard -->
+        <section class="spotlight" id="dose-check">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Ro i sindet</span>
+                    <h2>Slut med dobbeltdoser kl.&nbsp;03 om natten.</h2>
+                    <p>Træt og i tvivl om det er tid endnu? Parenty advarer dig, hvis det er for tidligt til næste dosis, og viser præcis hvornår den skal gives.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Påmindelser hver få timer, på faste tidspunkter eller som høje alarmer</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>En advarsel før en dosis, der gives for tidligt</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Forsinket, i gang og afsluttet — på et øjeblik</li>
+                    </ul>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/too-early.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/too-early.jpg" alt="Skærmbilledet Registrer dosis med advarsel om, at det er for tidligt til næste dosis" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: family sync -->
+        <section class="spotlight reverse" id="sync">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Familiesynkronisering</span>
+                    <h2>“Har nogen givet hende medicinen?”</h2>
+                    <p>Du behøver aldrig spørge igen. Hver dosis nogen registrerer vises straks på alle familiens telefoner — med hvem der gav den og hvornår.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Inviter din partner, bedsteforældre eller barnepige via @brugernavn</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Se i historikken hvem der gav hver dosis</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alles telefoner opdateres med det samme</li>
+                    </ul>
+                    <p class="note">Sikkerhedskopiering i skyen er gratis for alle. Deling med familien er en del af Premium.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/history.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/history.jpg" alt="Dosishistorik der viser, hvilke doser der blev givet af Maria" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: voice (Siri / Android assistants) -->
+        <section class="spotlight" id="voice">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Håndfri</span>
+                    <h2>Barn på den ene arm? Bare sig til.</h2>
+                    <p>Registrer en dosis eller feber uden at låse telefonen op eller åbne appen. Sig det til Siri på iPhone eller til din assistent på Android, så deler Parenty det med familien.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>“Registrer Ibuprofen i Parenty”</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>“Hvilken medicin skal gives næste gang i Parenty?”</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Registrer feber, vægt og højde, og tjek den sidste dosis</li>
+                    </ul>
+                    <p class="note">Siri fungerer uden opsætning. På Android virker det med assistenter, der understøtter app-handlinger på Android 16 og nyere.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone video-phone">
+                        <video src="../video/parenty-voice-ad.mp4" poster="../video/parenty-voice-ad-poster.jpg" muted loop playsinline preload="none" aria-label="Video med stemmekommandoer i Parenty: registrering af en dosis med Siri og feber med en Android-assistent"></video>
+                        <button class="video-sound" type="button" aria-label="Slå lyd til" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (6 focused cards, 3x2 grid) -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Alt samlet på ét roligt sted</h2>
+                    <p>Skabt til trætte forældre: stort, tydeligt og hurtigt at bruge — dag og nat.</p>
+                </div>
+                <div class="features-grid three-col">
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></div>
+                        <h3>Feber &amp; symptomer</h3>
+                        <p>Registrer temperaturer i °C eller °F og symptomer på en skala fra 1 til 5 med noter og tidspunkter.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg></div>
+                        <h3>Vækst &amp; kurver</h3>
+                        <p>Vægt og højde for hvert barn med WHO-vækstkurver.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-steth"/></svg></div>
+                        <h3>Læger &amp; besøg</h3>
+                        <p>Din børnelæge ét tryk væk. Registrer besøg og opfølgninger, og føj dem til din kalender.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+                        <h3>PDF- &amp; CSV-rapporter</h3>
+                        <p>Del en overskuelig opsummering af doser, temperaturer, symptomer og besøg med lægen eller vagtlægen.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-baby"/></svg></div>
+                        <h3>Hvert barn</h3>
+                        <p>Farvekodede profiler pr. barn med filtre efter dato, barn eller hvem der registrerede oplysningen.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tablet"/></svg></div>
+                        <h3>Widgets &amp; iPad</h3>
+                        <p>Registrer en dosis fra hjemmeskærmen, følg nedtællinger på låseskærmen, eller brug sidepanel-layoutet på iPad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots (3 unique screens, no duplicates from Spotlights) -->
+        <section class="screens" id="screens">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Se Parenty i aktion</h2>
+                    <p>Lyst eller mørkt — det følger din telefon.</p>
+                </div>
+                <div class="screens-grid">
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/home.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/home.jpg" alt="Hjem-skærmen med planlagte medicindoser til Emma" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Hver dosis på et øjeblik</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/schedule.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/schedule.jpg" alt="Skærmen Tilføj medicin med forhåndsvisning af dosistidslinje" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Opsæt en plan på få sekunder</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/symptoms.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/symptoms.jpg" alt="Symptomskærm med en liste over temperaturmålinger" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Følg feber over tid</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Single Daycare Cross-Promo Band -->
+        <section class="daycare-callout" id="daycare">
+            <div class="container">
+                <div class="callout-card">
+                    <div class="callout-body">
+                        <span class="eyebrow">Daginstitutionstilstand</span>
+                        <h2>Hold også nemt kontakt med daginstitutionen.</h2>
+                        <p>Inviter din daginstitution, barnepige eller bedsteforældre for de børn og datoer, du vælger. De registrerer doser, måltider og lure, og du ser dagens tidslinje live — mens dine private registreringer forbliver private.</p>
+                    </div>
+                    <a class="btn callout-btn" href="daycare.html">Udforsk Parenty til daginstitutioner<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review -->
+        <section class="review" aria-label="Det siger forældrene">
+            <div class="container">
+                <figure class="review-card">
+                    <div class="review-stars" role="img" aria-label="5 ud af 5 stjerner">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>“Jeg kiggede mange medicin-apps igennem efter en, der viste helt tydeligt, hvornår medicinen sidst blev givet, og hvornår den skulle gives igen. Efter at have prøvet næsten 20 fandt jeg Parenty, og den er stort set præcis det, jeg ledte efter. Udvikleren er også ekstremt åben over for feedback og hurtig til at reagere.”</p>
+                    </blockquote>
+                    <figcaption><strong>Carolyn Johnson</strong> · Anmeldelse på Google Play</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Pricing (2 focused family plans + compact Daycare banner) -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Gratis at komme i gang. Premium til at dele.</h2>
+                    <p>Alt hvad du behøver til ét barn er gratis. Opgrader for at dele i realtid med familie og daginstitution.</p>
+                </div>
+                <div class="plans two">
+                    <div class="plan">
+                        <h3>Gratis</h3>
+                        <p class="plan-price">Gratis for altid</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Medicinplaner, påmindelser og dosistjek</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Temperatur- og symptomregistreringer</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 barneprofil</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 læge og 2 besøg</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sikkerhedskopi i skyen på tværs af dine egne enheder</li>
+                        </ul>
+                    </div>
+                    <div class="plan premium">
+                        <h3>Premium</h3>
+                        <p class="plan-price">Månedligt abonnement eller engangskøb for livstid</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alt i Gratis</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Del med din partner, familie og omsorgspersoner — livesynkronisering</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ubegrænset antal børn, læger og besøg</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDF-rapporter og febergrafer</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alarmindstillinger</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Inviter din daginstitution og følg dagens gang</li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="pricing-banner" href="daycare.html#pricing">
+                    <span class="pricing-banner-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+                    <span class="pricing-banner-text"><strong>Driver du en daginstitution eller dagpleje?</strong> Gratis for 1 familie eller 9,99 €/md. for ubegrænsede familier.</span>
+                    <span class="pricing-banner-cta">Se Daycare-plan<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+                <p class="pricing-note">Appen viser priser i din lokale valuta.</p>
+            </div>
+        </section>
+
+        <!-- FAQ & Support (6 focused Q&As) -->
+        <section class="faq" id="support" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faq-heading">Spørgsmål &amp; support</h2>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Hvordan fungerer synkronisering mellem forældre og omsorgspersoner?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Hver konto, der er logget ind, sikkerhedskopieres gratis i skyen, så dine data bevares ved ny telefon og holdes opdateret på tværs af dine egne enheder. Med Premium kan du invitere din partner, bedsteforældre eller en barnepige med deres @brugernavn, og hver dosis de registrerer vises på alles telefoner med det samme.</p>
+                    </details>
+                    <details>
+                        <summary>Hvad er inkluderet gratis?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Medicin- og dosissporing, påmindelser, temperatur- og symptomlog, én barneprofil, én læge med to besøg samt sikkerhedskopi i skyen. Premium tilføjer familiedeling, ubegrænsede profiler og læger, PDF-rapporter, febergrafer og alarmindstillinger.</p>
+                    </details>
+                    <details>
+                        <summary>Kan jeg administrere flere børn?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Ja. Hvert barn får sin egen farvekodede profil, og du kan filtrere medicin, temperaturer, symptomer og lægebesøg pr. barn. Den gratis plan inkluderer én barneprofil; Premium låser op for ubegrænsede profiler.</p>
+                    </details>
+                    <details>
+                        <summary>Kan min daginstitution eller barnepige bruge Parenty?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Ja. Med Premium kan du invitere din daginstitution eller barnepige med brugernavn eller QR-kode, vælge hvilke børn de kan se og hvor længe, og følge doser, måltider og lure live på Hjem. De ser aldrig jeres private familieregistreringer eller noter.</p>
+                    </details>
+                    <details>
+                        <summary>Kan jeg bruge Parenty med Siri eller min Android-assistent?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Ja. På iPhone kan du sige ting som “Registrer Ibuprofen i Parenty” eller “Hvilken medicin skal gives næste gang i Parenty?” til Siri helt uden opsætning. På Android 16 og nyere kan assistenter, der understøtter app-handlinger, registrere doser, temperaturer, vægt og højde samt tjekke, hvad der skal gives. Parenty advarer dig stadig, hvis det er for tidligt til en dosis, og alt deles med familien som normalt.</p>
+                    </details>
+                    <details>
+                        <summary>Hvordan sletter jeg min konto?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Gå til profilindstillinger og vælg Slet konto. Din konto og dine data i skyen bliver fjernet.</p>
+                    </details>
+                </div>
+                <p class="faq-contact">Har du stadig brug for hjælp? Skriv til <a href="mailto:info@parenty.uk">info@parenty.uk</a></p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <img src="../logo.png" alt="" width="64" height="64" />
+                    <h2>Tryg omsorg, <span>også kl.&nbsp;03 om natten.</span></h2>
+                    <p>Gratis at hente til iPhone og Android.</p>
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Hent Parenty i App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Hent i</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Hent Parenty på Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Hent den på</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Phones: a download bar that appears after the hero and hides at the closing call to action -->
+    <a class="sticky-get" href="../get.html">
+        <img src="../logo.png" alt="" width="32" height="32" />
+        <span><strong>Parenty</strong>Gratis på iPhone og Android</span>
+        <span class="btn">Hent appen</span>
+    </a>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© <span id="year"></span> Parenty · Udviklet af Stavros Georgiou</p>
+            <nav aria-label="Sidefod">
+                <a href="daycare.html">Parenty til daginstitutioner</a>
+                <a href="#features">Funktioner</a>
+                <a href="#pricing">Priser</a>
+                <a href="#support">Support</a>
+                <a href="../privacy.html">Privatlivspolitik</a>
+                <a href="../terms.html">Brugsbetingelser</a>
+                <button type="button" class="footer-link-btn" data-cookie-settings>Cookieindstillinger</button>
+            </nav>
+        </div>
+    </footer>
+
+    <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookiepræferencer" hidden>
+        <p class="cookie-banner-text">Vi bruger valgfrie cookies til analyse og annoncemåling for at forstå, hvordan besøgende bruger denne side. <a href="../privacy.html">Privatlivspolitik</a></p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Afvis</button>
+            <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Accepter</button>
+        </div>
+    </aside>
+
+    <script type="module">
+        if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+            import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+        }
+    </script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Theme toggle: the visitor's saved choice wins over the system setting
+        const themeToggle = document.getElementById("themeToggle");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        const darkSources = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
+        const applyTheme = () => {
+            const dark = (document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+            darkSources.forEach((source) => source.media = dark ? "all" : "not all");
+            document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.content = dark ? "#0d0817" : "#faf8ff");
+            themeToggle.querySelector(".icon-sun").style.display = dark ? "" : "none";
+            themeToggle.querySelector(".icon-moon").style.display = dark ? "none" : "";
+            themeToggle.setAttribute("aria-label", dark ? "Skift til lyst tema" : "Skift til mørkt tema");
+        };
+        themeToggle.addEventListener("click", () => {
+            const next = themeToggle.getAttribute("aria-label") === "Skift til lyst tema" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            applyTheme();
+        });
+        systemDark.addEventListener("change", applyTheme);
+        applyTheme();
+
+        // Close mobile popover when tapping an in-page link
+        const mobileNav = document.getElementById("mobile-nav");
+        if (mobileNav) {
+            mobileNav.addEventListener("click", (event) => {
+                if (event.target.closest("a") && typeof mobileNav.hidePopover === "function") {
+                    mobileNav.hidePopover();
+                }
+            });
+        }
+
+        // Promo videos: play while on screen (not with reduced motion), one with sound at a time
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const players = [...document.querySelectorAll(".video-phone")].map((box) => ({
+            video: box.querySelector("video"),
+            button: box.querySelector(".video-sound"),
+        }));
+        const setMuted = ({ video, button }, muted) => {
+            video.muted = muted;
+            button.querySelector("use").setAttribute("href", muted ? "#i-muted" : "#i-sound");
+            button.setAttribute("aria-label", muted ? "Slå lyd til" : "Slå lyd fra");
+            button.setAttribute("aria-pressed", String(!muted));
+        };
+        players.forEach((player) => {
+            const { video, button } = player;
+            if (reducedMotion) {
+                video.removeAttribute("autoplay");
+                video.pause();
+                video.controls = true;
+            }
+            button.addEventListener("click", () => {
+                const muted = !video.muted;
+                if (!muted) players.forEach((other) => other !== player && setMuted(other, true));
+                setMuted(player, muted);
+                if (!muted) video.play();
+            });
+        });
+        if (!reducedMotion && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (isIntersecting) target.play().catch(() => {});
+                    else target.pause();
+                });
+            }, { threshold: 0.4 });
+            players.forEach(({ video }) => observer.observe(video));
+        }
+
+        // Phones: show the download bar once the hero's store buttons scroll away, hide it at the closing call to action
+        const stickyGet = document.querySelector(".sticky-get");
+        if (stickyGet && "IntersectionObserver" in window) {
+            const seen = new Map();
+            const watched = [document.querySelector(".hero .store-buttons"), document.querySelector(".cta"), document.querySelector("footer")];
+            const stickyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => seen.set(target, isIntersecting));
+                const heroGone = seen.get(watched[0]) === false && watched[0].getBoundingClientRect().top < 0;
+                stickyGet.classList.toggle("show", heroGone && !seen.get(watched[1]) && !seen.get(watched[2]));
+            });
+            watched.forEach((el) => stickyObserver.observe(el));
+        }
+    </script>
+</body>
+</html>

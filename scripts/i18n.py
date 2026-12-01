@@ -38,6 +38,12 @@ LANGUAGES = {
     "tr": ("Türkçe", "tr_TR", "ltr"),
     "ar": ("العربية", "ar_AR", "rtl"),
     "he": ("עברית", "he_IL", "rtl"),
+    "ru": ("Русский", "ru_RU", "ltr"),
+    "pl": ("Polski", "pl_PL", "ltr"),
+    "nl": ("Nederlands", "nl_NL", "ltr"),
+    "da": ("Dansk", "da_DK", "ltr"),
+    "cs": ("Čeština", "cs_CZ", "ltr"),
+    "uk": ("Українська", "uk_UA", "ltr"),
 }
 
 TRANSLATABLE_ATTRS = ("alt", "aria-label", "title", "placeholder")

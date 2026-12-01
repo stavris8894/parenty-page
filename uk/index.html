@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="uk" dir="ltr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Parenty: Трекер ліків для дітей – Нагадування про дози &amp; журнал температури</title>
+    <meta name="description" content="Parenty допомагає батькам і доглядачам відстежувати дози дитячих ліків, температуру, симптоми та візити до лікаря — і тримати всіх на зв'язку, включно із садочком, щоб жодна доза не була пропущена чи подвоєна." />
+    <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0817" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="../analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
+    <script>
+        // Apply a saved theme choice before first paint; otherwise the system setting applies
+        try {
+            const saved = localStorage.getItem("theme");
+            if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+        } catch (e) {}
+    </script>
+    <meta name="apple-itunes-app" content="app-id=6757712692" />
+
+    <meta name="keywords" content="Parenty, Parenty app, medicine tracker, child medicine schedule, pediatric medication log, fever tracker, multi-caregiver sync, baby health tracker, infant fever log, daycare app for parents, daycare daily report" />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href="https://parenty.uk/uk/" />
+    <link rel="alternate" hreflang="en" href="https://parenty.uk/" />
+    <link rel="alternate" hreflang="el" href="https://parenty.uk/el/" />
+    <link rel="alternate" hreflang="de" href="https://parenty.uk/de/" />
+    <link rel="alternate" hreflang="es" href="https://parenty.uk/es/" />
+    <link rel="alternate" hreflang="fr" href="https://parenty.uk/fr/" />
+    <link rel="alternate" hreflang="it" href="https://parenty.uk/it/" />
+    <link rel="alternate" hreflang="pt" href="https://parenty.uk/pt/" />
+    <link rel="alternate" hreflang="tr" href="https://parenty.uk/tr/" />
+    <link rel="alternate" hreflang="ar" href="https://parenty.uk/ar/" />
+    <link rel="alternate" hreflang="he" href="https://parenty.uk/he/" />
+    <link rel="alternate" hreflang="ru" href="https://parenty.uk/ru/" />
+    <link rel="alternate" hreflang="pl" href="https://parenty.uk/pl/" />
+    <link rel="alternate" hreflang="nl" href="https://parenty.uk/nl/" />
+    <link rel="alternate" hreflang="da" href="https://parenty.uk/da/" />
+    <link rel="alternate" hreflang="cs" href="https://parenty.uk/cs/" />
+    <link rel="alternate" hreflang="uk" href="https://parenty.uk/uk/" />
+    <link rel="alternate" hreflang="x-default" href="https://parenty.uk/" />
+    <link rel="icon" href="../favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Parenty" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="el_GR" />
+    <meta property="og:locale:alternate" content="de_DE" />
+    <meta property="og:locale:alternate" content="es_ES" />
+    <meta property="og:locale:alternate" content="fr_FR" />
+    <meta property="og:locale:alternate" content="it_IT" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="tr_TR" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta property="og:locale:alternate" content="he_IL" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="pl_PL" />
+    <meta property="og:locale:alternate" content="nl_NL" />
+    <meta property="og:locale:alternate" content="da_DK" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <meta property="og:url" content="https://parenty.uk/uk/" />
+    <meta property="og:title" content="Parenty – Сімейний трекер здоров'я та ліків" />
+    <meta property="og:description" content="Ніколи не пропускайте дози ліків для вашої сім'ї. Розумні нагадування, журнал температури та синхронізація для всієї родини." />
+    <meta property="og:image" content="https://parenty.uk/og-image.png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Екрани додатка Parenty із запланованими дозами ліків і журналом температури" />
+
+    <!-- Twitter / X Meta -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Parenty – Сімейний трекер здоров'я та ліків" />
+    <meta name="twitter:description" content="Ніколи не пропускайте дози ліків для вашої сім'ї. Розумні нагадування, журнал температури та синхронізація для всієї родини." />
+    <meta name="twitter:image" content="https://parenty.uk/og-image.png" />
+    <meta name="twitter:image:alt" content="Екрани додатка Parenty із запланованими дозами ліків і журналом температури" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://parenty.uk/#website",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "inLanguage": "uk",
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://parenty.uk/#organization",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "logo": "https://parenty.uk/logo.png",
+    "email": "info@parenty.uk",
+    "founder": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "sameAs": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Parenty",
+    "url": "https://parenty.uk/",
+    "image": "https://parenty.uk/logo.png",
+    "operatingSystem": "iOS, Android",
+    "applicationCategory": "HealthApplication",
+    "inLanguage": "uk",
+    "screenshot": [
+      "https://parenty.uk/screenshots/light/home.jpg",
+      "https://parenty.uk/screenshots/light/history.jpg",
+      "https://parenty.uk/screenshots/light/too-early.jpg",
+      "https://parenty.uk/screenshots/light/schedule.jpg"
+    ],
+    "publisher": {
+      "@id": "https://parenty.uk/#organization"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Stavros Georgiou"
+    },
+    "installUrl": [
+      "https://apps.apple.com/app/parenty-medicine-tracker/id6757712692",
+      "https://play.google.com/store/apps/details?id=cy.com.parenty"
+    ],
+    "description": "Parenty знімає стрес із контролю дитячих ліків. Відстежуйте графіки доз, температуру та одужання разом з усіма членами сім'ї й бачте день дитини в садочку."
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty — жодної пропущеної чи подвійної дози",
+    "description": "Короткий огляд Parenty: записуйте дозу одним дотиком, бачте хто і коли її дав, стежте за температурою й діліться звітом із лікарем в один дотик.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-ad.mp4",
+    "uploadDate": "2026-10-04T18:50:00+03:00",
+    "duration": "PT18S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Parenty із Siri та помічниками Android",
+    "description": "Записуйте дози, перевіряйте наступні ліки й додавайте температуру голосом без рук через Siri на iPhone або помічника на Android.",
+    "thumbnailUrl": "https://parenty.uk/video/parenty-voice-ad-poster.jpg",
+    "contentUrl": "https://parenty.uk/video/parenty-voice-ad.mp4",
+    "uploadDate": "2026-10-09T08:46:00+03:00",
+    "duration": "PT30S"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Як працює синхронізація між батьками та доглядачами?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Кожен обліковий запис, у який виконано вхід, безкоштовно зберігає резервну копію в хмарі, тому ваші дані збережуться при зміні телефону й синхронізуються між вашими пристроями. Із Premium ви можете запросити партнера, бабусю з дідусем або няню за їхнім @username, і кожна записана ними доза миттєво з'являтиметься на телефонах усіх учасників."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Що входить у безкоштовну версію?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Облік ліків і доз, нагадування, журнал температури та симптомів, один профіль дитини, один лікар і два візити, а також хмарне резервне копіювання. Premium додає сімейний доступ, необмежену кількість профілів і лікарів, PDF-звіти, графіки температури та налаштування будильників."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Чи можна вести облік для кількох дітей?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Так. Кожна дитина отримує власний кольоровий профіль, а ліки, температуру, симптоми та візити до лікаря можна фільтрувати окремо. Безкоштовний тариф включає один профіль дитини, а Premium відкриває необмежену кількість профілів."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Чи можуть мій садочок або няня користуватися Parenty?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Так. Із Premium запросіть садочок або няню за іменем користувача чи QR-кодом, виберіть, яких дітей і як довго вони бачать, і переглядайте дози, харчування та денний сон наживо на Головній. Вони ніколи не бачать ваші приватні сімейні записи чи нотатки."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Чи можна користуватися Parenty через Siri або помічника Android?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Так. На iPhone скажіть Siri наприклад «Запиши Ібупрофен у Parenty» або «Які ліки наступні у Parenty?» (голос Siri потребує підтримуваної мови) — налаштування не потрібне. На Android 16 і новіших помічники з підтримкою дій додатків можуть записувати дози, температуру, вагу та зріст і перевіряти наступні ліки. Parenty все одно попередить про зарано дану дозу, а дані синхронізуються із сім'єю як завжди."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Як видалити мій обліковий запис?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Перейдіть у налаштування профілю та виберіть «Видалити обліковий запис». Ваш акаунт і всі його хмарні дані буде видалено."
+        }
+      }
+    ]
+  }
+]
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../site.css" />
+</head>
+<body>
+    <!-- Icon sprite (Lucide, ISC licence) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+        <symbol id="i-steth" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+        <symbol id="i-baby" viewBox="0 0 24 24"><path d="M9 12h.01"/><path d="M15 12h.01"/><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5"/><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+        <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+        <symbol id="i-tablet" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+        <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.7"/></symbol>
+        <symbol id="i-apple" viewBox="0 0 384 512"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 52.3-14 69.5-34.3z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 512 512"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.7c18.1-10.5 18.1-49.7-1.2-60.2zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></symbol>
+    </svg>
+
+    <!-- Unified Header Navigation -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="nav-start">
+                <a href="./" class="brand">
+                    <img src="../logo.png" alt="" width="34" height="34" />
+                    <span>Parenty</span>
+                </a>
+                <nav class="mode-switch" aria-label="Для кого створено Parenty?">
+                    <a href="./" data-audience="families" aria-current="page">Сім'ям</a>
+                    <a href="daycare.html" data-audience="daycares">Садочкам</a>
+                </nav>
+            </div>
+
+            <nav class="site-nav" aria-label="Основна навігація">
+                <ul class="nav-links">
+                    <li><a href="#features">Можливості</a></li>
+                    <li><a href="#pricing">Тарифи</a></li>
+                    <li><a href="#support">Питання</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="popover-wrap">
+                    <button class="icon-btn lang-btn" type="button" popovertarget="lang-popover" popovertargetaction="toggle" aria-label="Мова" aria-controls="lang-popover">
+                        <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+                        <span class="lang-code" translate="no">UK</span>
+                    </button>
+                    <nav id="lang-popover" class="nav-popover lang-popover" popover="auto" aria-label="Мова" translate="no">
+                        <a hreflang="en" lang="en" href="../">English</a>
+                        <a hreflang="el" lang="el" href="../el/">Ελληνικά</a>
+                        <a hreflang="de" lang="de" href="../de/">Deutsch</a>
+                        <a hreflang="es" lang="es" href="../es/">Español</a>
+                        <a hreflang="fr" lang="fr" href="../fr/">Français</a>
+                        <a hreflang="it" lang="it" href="../it/">Italiano</a>
+                        <a hreflang="pt" lang="pt" href="../pt/">Português</a>
+                        <a hreflang="tr" lang="tr" href="../tr/">Türkçe</a>
+                        <a hreflang="ar" lang="ar" href="../ar/">العربية</a>
+                        <a hreflang="he" lang="he" href="../he/">עברית</a>
+                        <a hreflang="ru" lang="ru" href="../ru/">Русский</a>
+                        <a hreflang="pl" lang="pl" href="../pl/">Polski</a>
+                        <a hreflang="nl" lang="nl" href="../nl/">Nederlands</a>
+                        <a hreflang="da" lang="da" href="../da/">Dansk</a>
+                        <a hreflang="cs" lang="cs" href="../cs/">Čeština</a>
+                        <a hreflang="uk" lang="uk" href="../uk/" aria-current="page">Українська</a>
+                    </nav>
+                </div>
+
+                <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Перемкнути на темну тему">
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+
+                <a href="#download" class="btn nav-cta">Завантажити</a>
+
+                <div class="popover-wrap mobile-menu-wrap">
+                    <button class="icon-btn menu-toggle" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-label="Меню" aria-controls="mobile-nav">
+                        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+                    </button>
+                    <nav id="mobile-nav" class="nav-popover mobile-popover" popover="auto" aria-label="Меню">
+                        <a href="#features">Можливості</a>
+                        <a href="#pricing">Тарифи</a>
+                        <a href="#support">Питання</a>
+                        <a href="#download" class="btn">Завантажити</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="download">
+            <div class="container hero-grid">
+                <div>
+                    <span class="eyebrow">Для сімей</span>
+                    <h1>Жодної пропущеної — і жодної подвійної — <span class="accent">дози.</span></h1>
+                    <p class="hero-sub">Відстежуйте ліки, температуру та візити до лікаря ваших дітей в одному спокійному додатку — із живою синхронізацією між батьками, близькими та садочком.</p>
+
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Завантажити Parenty в App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Завантажити в</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Завантажити Parenty у Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Завантажити у</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+
+                    <div class="hero-meta-row">
+                        <p class="hero-meta">Безкоштовне завантаження · iPhone, iPad &amp; Android · 16 мов</p>
+                        <div class="popover-wrap qr-wrap">
+                            <button class="qr-trigger" type="button" popovertarget="qr-popover" popovertargetaction="toggle" aria-controls="qr-popover">
+                                <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+                                Сканувати QR
+                            </button>
+                            <div id="qr-popover" class="nav-popover qr-popover" popover="auto">
+                                <span class="qr-tile"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 25" shape-rendering="crispEdges"><path stroke="#000000" d="M0 0.5h7m1 0h1m2 0h2m1 0h3m1 0h7M0 1.5h1m5 0h1m2 0h4m1 0h1m1 0h1m1 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m2 0h2m3 0h2m2 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h3m3 0h3m1 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h5m5 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h2m4 0h1M0 8.5h1m3 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1M1 9.5h2m1 0h2m2 0h1m3 0h4m4 0h2m1 0h1M1 10.5h3m1 0h4m1 0h1m2 0h3m1 0h1m3 0h2M0 11.5h1m3 0h1m4 0h1m1 0h1m2 0h3m5 0h2M3 12.5h5m1 0h3m3 0h4m2 0h4M0 13.5h3m1 0h2m6 0h6m2 0h1m2 0h1M4 14.5h3m1 0h1m1 0h3m1 0h4m1 0h4M2 15.5h1m1 0h1m2 0h1m1 0h3m2 0h2m1 0h4m1 0h2M0 16.5h9m1 0h1m1 0h1m3 0h7M8 17.5h1m1 0h1m2 0h1m1 0h2m3 0h1M0 18.5h7m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1M0 19.5h1m5 0h1m5 0h1m3 0h1m3 0h5M0 20.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h2m1 0h9M0 21.5h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h1m1 0h4m2 0h3M0 22.5h1m1 0h3m1 0h1m2 0h1m1 0h4m2 0h2m2 0h1m1 0h1M0 23.5h1m5 0h1m4 0h1m1 0h1m1 0h1m3 0h5M0 24.5h7m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h3"/></svg></span>
+                                <p><strong>За комп'ютером?</strong><br>Наведіть камеру телефону, щоб завантажити Parenty.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="phone video-phone" id="watch">
+                        <video src="../video/parenty-ad.mp4" poster="../video/parenty-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Промо-відео додатка Parenty"></video>
+                        <button class="video-sound" type="button" aria-label="Увімкнути звук" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proof strip -->
+        <section class="proof" aria-label="Чому батьки довіряють Parenty">
+            <ul class="container proof-list">
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Безкоштовне завантаження</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Жодної реклами, ніколи</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Ми не продаємо ваші дані</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Захист Face ID або відбитком пальця</li>
+                <li><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>16 мов</li>
+            </ul>
+        </section>
+
+        <!-- Spotlight: double-dose guard -->
+        <section class="spotlight" id="dose-check">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Спокій і впевненість</span>
+                    <h2>Більше жодних подвійних доз о&nbsp;3-й&nbsp;ночі.</h2>
+                    <p>Втомилися і не певні, чи вже час? Parenty попередить, якщо для наступної дози ще зарано, і точно покаже, коли її можна дати.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Нагадування кожні кілька годин, у точний час або гучні будильники</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Попередження, якщо для дози ще зарано</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Прострочені, активні та завершені — з першого погляду</li>
+                    </ul>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/too-early.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/too-early.jpg" alt="Екран запису дози з попередженням, що для наступної дози ще зарано" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: family sync -->
+        <section class="spotlight reverse" id="sync">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Сімейна синхронізація</span>
+                    <h2>«Хтось уже дав їй ліки?»</h2>
+                    <p>Більше не доведеться перепитувати. Кожна записана доза миттєво з'являється на всіх телефонах сім'ї — із зазначенням, хто і коли її дав.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Запросіть партнера, бабусю з дідусем або няню за @username</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Бачте в історії, хто саме дав кожну дозу</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Телефони всіх учасників оновлюються миттєво</li>
+                    </ul>
+                    <p class="note">Хмарна резервна копія безкоштовна для всіх. Спільний доступ для сім'ї входить до Premium.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone">
+                        <picture>
+                            <source srcset="../screenshots/dark/history.jpg" media="(prefers-color-scheme: dark)">
+                            <img src="../screenshots/light/history.jpg" alt="Історія доз, де видно, які дози дала Марія" loading="lazy" width="600" height="1304">
+                        </picture>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Spotlight: voice (Siri / Android assistants) -->
+        <section class="spotlight" id="voice">
+            <div class="container spotlight-grid">
+                <div>
+                    <span class="eyebrow">Без рук</span>
+                    <h2>Малюк на руках? Просто скажіть.</h2>
+                    <p>Записуйте дозу або температуру, не розблоковуючи телефон і не відкриваючи додаток. Скажіть це Siri на iPhone або голосовому помічнику на Android — і Parenty одразу поділиться із сім'єю.</p>
+                    <ul class="checklist">
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>«Запиши Ібупрофен у Parenty»</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>«Які ліки наступні у Parenty?»</li>
+                        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Записуйте температуру, вагу й зріст та перевіряйте останню дозу</li>
+                    </ul>
+                    <p class="note">Siri працює без налаштувань (голос Siri потребує підтримуваної мови). На Android працює з помічниками, які підтримують дії додатків на Android 16 і новіших версіях.</p>
+                </div>
+                <div class="spotlight-visual">
+                    <div class="phone video-phone">
+                        <video src="../video/parenty-voice-ad.mp4" poster="../video/parenty-voice-ad-poster.jpg" muted loop playsinline preload="none" aria-label="Відео голосових команд Parenty: запис дози через Siri та температури через помічника на Android"></video>
+                        <button class="video-sound" type="button" aria-label="Увімкнути звук" aria-pressed="false">
+                            <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features (6 focused cards, 3x2 grid) -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Усе в одному спокійному місці</h2>
+                    <p>Створено для втомлених батьків: крупно, зрозуміло й зручно вдень і вночі.</p>
+                </div>
+                <div class="features-grid three-col">
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></div>
+                        <h3>Температура &amp; симптоми</h3>
+                        <p>Записуйте температуру в °C або °F та симптоми за шкалою від 1 до 5 із нотатками й часом.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-ruler"/></svg></div>
+                        <h3>Розвиток &amp; графіки</h3>
+                        <p>Вага та зріст кожної дитини з графіками розвитку WHO.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-steth"/></svg></div>
+                        <h3>Лікарі &amp; візити</h3>
+                        <p>Ваш педіатр на відстані одного дотику. Записуйте візити й повторні огляди та додавайте їх до календаря.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></div>
+                        <h3>Звіти PDF &amp; CSV</h3>
+                        <p>Поділіться охайним підсумком доз, температури, симптомів і візитів із лікарем чи невідкладною допомогою.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-baby"/></svg></div>
+                        <h3>Кожна дитина</h3>
+                        <p>Кольорові профілі для кожної дитини з фільтрами за датою, дитиною або тим, хто зробив запис.</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-tablet"/></svg></div>
+                        <h3>Віджети &amp; iPad</h3>
+                        <p>Записуйте дози прямо з головного екрана, стежте за відліком на екрані блокування або користуйтесь бічною панеллю на iPad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots (3 unique screens, no duplicates from Spotlights) -->
+        <section class="screens" id="screens">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Подивіться Parenty у дії</h2>
+                    <p>Світла чи темна тема — підлаштовується під ваш телефон.</p>
+                </div>
+                <div class="screens-grid">
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/home.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/home.jpg" alt="Головний екран із запланованими ліками для Емми" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Кожна доза перед очима</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/schedule.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/schedule.jpg" alt="Екран додавання ліків із попереднім переглядом графіка доз" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Налаштуйте графік за секунди</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="phone"><picture><source srcset="../screenshots/dark/symptoms.jpg" media="(prefers-color-scheme: dark)"><img src="../screenshots/light/symptoms.jpg" alt="Екран симптомів зі списком записів температури" loading="lazy" width="600" height="1304"></picture></div>
+                        <figcaption>Стежте за температурою в динаміці</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Single Daycare Cross-Promo Band -->
+        <section class="daycare-callout" id="daycare">
+            <div class="container">
+                <div class="callout-card">
+                    <div class="callout-body">
+                        <span class="eyebrow">Режим садочка</span>
+                        <h2>Залишайтеся на зв'язку і з вашим садочком.</h2>
+                        <p>Запросіть садочок, няню чи бабусю з дідусем для вибраних дітей і на потрібні дати. Вони записують дози, прийоми їжі й денний сон, а ви бачите розклад дня наживо — водночас ваші особисті записи залишаються приватними.</p>
+                    </div>
+                    <a class="btn callout-btn" href="daycare.html">Дізнатися про Parenty для садочків<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Review -->
+        <section class="review" aria-label="Що кажуть батьки">
+            <div class="container">
+                <figure class="review-card">
+                    <div class="review-stars" role="img" aria-label="5 із 5 зірок">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>
+                    </div>
+                    <blockquote>
+                        <p>«Я переглянула безліч додатків для обліку ліків у пошуках того, де чітко видно, коли ліки давали востаннє і коли наступна доза. Спробувавши майже 20, я знайшла Parenty — це саме те, що я шукала. Розробник також дуже відкритий до відгуків і швидко реагує.»</p>
+                    </blockquote>
+                    <figcaption><strong>Carolyn Johnson</strong> · Відгук у Google Play</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Pricing (2 focused family plans + compact Daycare banner) -->
+        <section class="pricing" id="pricing">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Безкоштовно для старту. Premium — для спільного доступу.</h2>
+                    <p>Усе необхідне для однієї дитини — безкоштовно. Перейдіть на Premium для живої синхронізації із сім'єю та садочком.</p>
+                </div>
+                <div class="plans two">
+                    <div class="plan">
+                        <h3>Безкоштовно</h3>
+                        <p class="plan-price">Безкоштовно назавжди</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Графіки ліків, нагадування та перевірка доз</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Журнал температури та симптомів</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 профіль дитини</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>1 лікар і 2 візити</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Хмарне резервне копіювання на ваших пристроях</li>
+                        </ul>
+                    </div>
+                    <div class="plan premium">
+                        <h3>Premium</h3>
+                        <p class="plan-price">Щомісячна підписка або разова покупка назавжди</p>
+                        <ul class="checklist">
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Усе з безкоштовного тарифу</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Спільний доступ із партнером, родиною та нянями — жива синхронізація</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Необмежена кількість дітей, лікарів і візитів</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>PDF-звіти та графіки температури</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Налаштування будильників</li>
+                            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Запрошуйте садочок і бачте день дитини</li>
+                        </ul>
+                    </div>
+                </div>
+                <a class="pricing-banner" href="daycare.html#pricing">
+                    <span class="pricing-banner-icon"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg></span>
+                    <span class="pricing-banner-text"><strong>Керуєте дитячим садком чи яслами?</strong> Безкоштовно для 1 сім'ї або €9.99/міс. для необмеженої кількості сімей.</span>
+                    <span class="pricing-banner-cta">Переглянути тариф для садочків<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+                </a>
+                <p class="pricing-note">У додатку ціни відображаються у вашій місцевій валюті.</p>
+            </div>
+        </section>
+
+        <!-- FAQ & Support (6 focused Q&As) -->
+        <section class="faq" id="support" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="faq-heading">Питання &amp; підтримка</h2>
+                </div>
+                <div class="faq-list">
+                    <details>
+                        <summary>Як працює синхронізація між батьками та доглядачами?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Кожен обліковий запис, у який виконано вхід, безкоштовно зберігає резервну копію в хмарі, тому ваші дані збережуться при зміні телефону й синхронізуються між вашими пристроями. Із Premium ви можете запросити партнера, бабусю з дідусем або няню за їхнім @username, і кожна записана ними доза миттєво з&#x27;являтиметься на телефонах усіх учасників.</p>
+                    </details>
+                    <details>
+                        <summary>Що входить у безкоштовну версію?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Облік ліків і доз, нагадування, журнал температури та симптомів, один профіль дитини, один лікар і два візити, а також хмарне резервне копіювання. Premium додає сімейний доступ, необмежену кількість профілів і лікарів, PDF-звіти, графіки температури та налаштування будильників.</p>
+                    </details>
+                    <details>
+                        <summary>Чи можна вести облік для кількох дітей?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Так. Кожна дитина отримує власний кольоровий профіль, а ліки, температуру, симптоми та візити до лікаря можна фільтрувати окремо. Безкоштовний тариф включає один профіль дитини, а Premium відкриває необмежену кількість профілів.</p>
+                    </details>
+                    <details>
+                        <summary>Чи можуть мій садочок або няня користуватися Parenty?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Так. Із Premium запросіть садочок або няню за іменем користувача чи QR-кодом, виберіть, яких дітей і як довго вони бачать, і переглядайте дози, харчування та денний сон наживо на Головній. Вони ніколи не бачать ваші приватні сімейні записи чи нотатки.</p>
+                    </details>
+                    <details>
+                        <summary>Чи можна користуватися Parenty через Siri або помічника Android?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Так. На iPhone скажіть Siri наприклад «Запиши Ібупрофен у Parenty» або «Які ліки наступні у Parenty?» (голос Siri потребує підтримуваної мови) — налаштування не потрібне. На Android 16 і новіших помічники з підтримкою дій додатків можуть записувати дози, температуру, вагу та зріст і перевіряти наступні ліки. Parenty все одно попередить про зарано дану дозу, а дані синхронізуються із сім&#x27;єю як завжди.</p>
+                    </details>
+                    <details>
+                        <summary>Як видалити мій обліковий запис?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                        <p>Перейдіть у налаштування профілю та виберіть «Видалити обліковий запис». Ваш акаунт і всі його хмарні дані буде видалено.</p>
+                    </details>
+                </div>
+                <p class="faq-contact">Потрібна допомога? Напишіть на <a href="mailto:info@parenty.uk">info@parenty.uk</a></p>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta">
+            <div class="container">
+                <div class="cta-box">
+                    <img src="../logo.png" alt="" width="64" height="64" />
+                    <h2>Спокійна турбота, <span>навіть о&nbsp;3-й&nbsp;ночі.</span></h2>
+                    <p>Безкоштовно на iPhone та Android.</p>
+                    <div class="store-buttons">
+                        <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Завантажити Parenty в App Store">
+                            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+                            <span class="store-btn-text"><span class="small">Завантажити в</span><span class="large">App Store</span></span>
+                        </a>
+                        <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" target="_blank" rel="noopener noreferrer" class="store-btn" aria-label="Завантажити Parenty у Google Play">
+                            <svg aria-hidden="true"><use href="#i-play"/></svg>
+                            <span class="store-btn-text"><span class="small">Завантажити у</span><span class="large">Google Play</span></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Phones: a download bar that appears after the hero and hides at the closing call to action -->
+    <a class="sticky-get" href="../get.html">
+        <img src="../logo.png" alt="" width="32" height="32" />
+        <span><strong>Parenty</strong>Безкоштовно на iPhone та Android</span>
+        <span class="btn">Завантажити додаток</span>
+    </a>
+
+    <footer>
+        <div class="container footer-content">
+            <p>© <span id="year"></span> Parenty · Розроблено Stavros Georgiou</p>
+            <nav aria-label="Нижня навігація">
+                <a href="daycare.html">Parenty для садочків</a>
+                <a href="#features">Можливості</a>
+                <a href="#pricing">Тарифи</a>
+                <a href="#support">Підтримка</a>
+                <a href="../privacy.html">Політика конфіденційності</a>
+                <a href="../terms.html">Умови використання</a>
+                <button type="button" class="footer-link-btn" data-cookie-settings>Налаштування файлів cookie</button>
+            </nav>
+        </div>
+    </footer>
+
+    <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Параметри файлів cookie" hidden>
+        <p class="cookie-banner-text">Ми використовуємо необов'язкові файли cookie аналітики та оцінки реклами, щоб розуміти, як відвідувачі користуються сайтом. <a href="../privacy.html">Політика конфіденційності</a></p>
+        <div class="cookie-banner-actions">
+            <button type="button" class="cookie-btn cookie-decline" id="cookieDecline">Відхилити</button>
+            <button type="button" class="cookie-btn cookie-accept" id="cookieAccept">Прийняти</button>
+        </div>
+    </aside>
+
+    <script type="module">
+        if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+            import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js");
+        }
+    </script>
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+
+        // Theme toggle: the visitor's saved choice wins over the system setting
+        const themeToggle = document.getElementById("themeToggle");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
+        const darkSources = document.querySelectorAll('source[media="(prefers-color-scheme: dark)"]');
+        const applyTheme = () => {
+            const dark = (document.documentElement.dataset.theme || (systemDark.matches ? "dark" : "light")) === "dark";
+            darkSources.forEach((source) => source.media = dark ? "all" : "not all");
+            document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => meta.content = dark ? "#0d0817" : "#faf8ff");
+            themeToggle.querySelector(".icon-sun").style.display = dark ? "" : "none";
+            themeToggle.querySelector(".icon-moon").style.display = dark ? "none" : "";
+            themeToggle.setAttribute("aria-label", dark ? "Перемкнути на світлу тему" : "Перемкнути на темну тему");
+        };
+        themeToggle.addEventListener("click", () => {
+            const next = themeToggle.getAttribute("aria-label") === "Перемкнути на світлу тему" ? "light" : "dark";
+            document.documentElement.dataset.theme = next;
+            try { localStorage.setItem("theme", next); } catch (e) {}
+            applyTheme();
+        });
+        systemDark.addEventListener("change", applyTheme);
+        applyTheme();
+
+        // Close mobile popover when tapping an in-page link
+        const mobileNav = document.getElementById("mobile-nav");
+        if (mobileNav) {
+            mobileNav.addEventListener("click", (event) => {
+                if (event.target.closest("a") && typeof mobileNav.hidePopover === "function") {
+                    mobileNav.hidePopover();
+                }
+            });
+        }
+
+        // Promo videos: play while on screen (not with reduced motion), one with sound at a time
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const players = [...document.querySelectorAll(".video-phone")].map((box) => ({
+            video: box.querySelector("video"),
+            button: box.querySelector(".video-sound"),
+        }));
+        const setMuted = ({ video, button }, muted) => {
+            video.muted = muted;
+            button.querySelector("use").setAttribute("href", muted ? "#i-muted" : "#i-sound");
+            button.setAttribute("aria-label", muted ? "Увімкнути звук" : "Вимкнути звук");
+            button.setAttribute("aria-pressed", String(!muted));
+        };
+        players.forEach((player) => {
+            const { video, button } = player;
+            if (reducedMotion) {
+                video.removeAttribute("autoplay");
+                video.pause();
+                video.controls = true;
+            }
+            button.addEventListener("click", () => {
+                const muted = !video.muted;
+                if (!muted) players.forEach((other) => other !== player && setMuted(other, true));
+                setMuted(player, muted);
+                if (!muted) video.play();
+            });
+        });
+        if (!reducedMotion && "IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => {
+                    if (isIntersecting) target.play().catch(() => {});
+                    else target.pause();
+                });
+            }, { threshold: 0.4 });
+            players.forEach(({ video }) => observer.observe(video));
+        }
+
+        // Phones: show the download bar once the hero's store buttons scroll away, hide it at the closing call to action
+        const stickyGet = document.querySelector(".sticky-get");
+        if (stickyGet && "IntersectionObserver" in window) {
+            const seen = new Map();
+            const watched = [document.querySelector(".hero .store-buttons"), document.querySelector(".cta"), document.querySelector("footer")];
+            const stickyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(({ target, isIntersecting }) => seen.set(target, isIntersecting));
+                const heroGone = seen.get(watched[0]) === false && watched[0].getBoundingClientRect().top < 0;
+                stickyGet.classList.toggle("show", heroGone && !seen.get(watched[1]) && !seen.get(watched[2]));
+            });
+            watched.forEach((el) => stickyObserver.observe(el));
+        }
+    </script>
+</body>
+</html>
