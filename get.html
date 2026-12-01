@@ -15,8 +15,9 @@
         (function () {
             var ua = navigator.userAgent;
             var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-            if (ios) location.replace("https://apps.apple.com/app/parenty-medicine-tracker/id6757712692");
-            else if (/Android/.test(ua)) location.replace("https://play.google.com/store/apps/details?id=cy.com.parenty");
+            var decorate = window.__parentyDecorateStoreUrl || function (u) { return u; };
+            if (ios) location.replace(decorate("https://apps.apple.com/app/parenty-medicine-tracker/id6757712692"));
+            else if (/Android/.test(ua)) location.replace(decorate("https://play.google.com/store/apps/details?id=cy.com.parenty"));
         })();
     </script>
     <style>

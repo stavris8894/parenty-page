@@ -2,11 +2,67 @@
 // Runs synchronously in <head> before gtm.js so default consent is always registered first.
 (function () {
     var CONSENT_KEY = "analytics_consent";
+    var UTM_STORAGE_KEY = "parenty_utm";
+    var APPLE_PROVIDER_TOKEN = "128447108";
+    var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
     var EEA_UK_CH = [
         "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
         "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL",
         "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"
     ];
+
+    function loadAttribution() {
+        var params = new URLSearchParams(window.location.search);
+        var fromUrl = {};
+        var hasUrlUtm = false;
+        UTM_KEYS.forEach(function (key) {
+            var val = params.get(key);
+            if (val) {
+                fromUrl[key] = val;
+                if (key === "utm_source" || key === "utm_campaign") hasUrlUtm = true;
+            }
+        });
+        if (hasUrlUtm) {
+            try {
+                sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(fromUrl));
+            } catch (e) {}
+            return fromUrl;
+        }
+        try {
+            var cached = sessionStorage.getItem(UTM_STORAGE_KEY);
+            if (cached) return JSON.parse(cached) || {};
+        } catch (e) {}
+        return {};
+    }
+
+    var activeUtms = loadAttribution();
+
+    function decorateStoreUrl(href) {
+        if (!href || (!activeUtms.utm_campaign && !activeUtms.utm_source)) return href;
+        try {
+            var url = new URL(href, window.location.origin);
+            if (url.hostname === "play.google.com" && !url.searchParams.has("referrer")) {
+                var refParams = new URLSearchParams();
+                UTM_KEYS.forEach(function (key) {
+                    if (activeUtms[key]) refParams.set(key, activeUtms[key]);
+                });
+                if (refParams.toString()) {
+                    url.searchParams.set("referrer", refParams.toString());
+                    return url.toString();
+                }
+            } else if (url.hostname === "apps.apple.com" && APPLE_PROVIDER_TOKEN && !url.searchParams.has("ct")) {
+                var ct = String(activeUtms.utm_campaign || activeUtms.utm_source).slice(0, 40);
+                url.pathname = url.pathname.replace(/\/app\/[^/]+\/id(\d+)/, "/app/apple-store/id$1");
+                url.searchParams.set("pt", APPLE_PROVIDER_TOKEN);
+                url.searchParams.set("ct", ct);
+                url.searchParams.set("mt", "8");
+                return url.toString();
+            }
+        } catch (e) {}
+        return href;
+    }
+
+    window.__parentyDecorateStoreUrl = decorateStoreUrl;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () {
@@ -83,6 +139,13 @@
                 });
             });
         }
+
+        // Forward UTM attribution to outbound App Store and Google Play links
+        document.querySelectorAll('a[href*="apps.apple.com"], a[href*="play.google.com"]').forEach(function (anchor) {
+            var currentHref = anchor.getAttribute("href");
+            var decorated = decorateStoreUrl(currentHref);
+            if (decorated !== currentHref) anchor.setAttribute("href", decorated);
+        });
 
         // Push clean GTM Data Layer events for App Store / Google Play clicks and audience switches
         var pageLang = document.documentElement.lang || "en";
