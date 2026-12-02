@@ -11,13 +11,26 @@
     <link rel="canonical" href="https://parenty.uk/" />
     <link rel="icon" type="image/png" href="logo.png" />
     <script>
-        // Target of the QR code on the home page: send phones straight to their store
+        // Smart store redirect (QR code & mobile ads): fire GTM store_click, preserve UTMs, then open native store
         (function () {
             var ua = navigator.userAgent;
             var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+            var android = !ios && /Android/.test(ua);
+            if (!ios && !android) return;
             var decorate = window.__parentyDecorateStoreUrl || function (u) { return u; };
-            if (ios) location.replace(decorate("https://apps.apple.com/app/parenty-medicine-tracker/id6757712692"));
-            else if (/Android/.test(ua)) location.replace(decorate("https://play.google.com/store/apps/details?id=cy.com.parenty"));
+            var target = ios
+                ? decorate("https://apps.apple.com/app/parenty-medicine-tracker/id6757712692")
+                : decorate("https://play.google.com/store/apps/details?id=cy.com.parenty");
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+                event: "store_click",
+                store: ios ? "app_store" : "google_play",
+                page_lang: "en",
+                placement: "get_redirect"
+            });
+            window.setTimeout(function () {
+                location.replace(target);
+            }, 450);
         })();
     </script>
     <style>
