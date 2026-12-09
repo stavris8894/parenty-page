@@ -1,9 +1,10 @@
-// Parenty website analytics (Google Tag Manager GTM-TK4KS8P7 + Google Consent Mode v2)
+// Parenty website analytics (Google Tag Manager GTM-TK4KS8P7 + Google Consent Mode v2 + Meta Pixel)
 // Runs synchronously in <head> before gtm.js so default consent is always registered first.
 (function () {
     var CONSENT_KEY = "analytics_consent";
     var UTM_STORAGE_KEY = "parenty_utm";
     var APPLE_PROVIDER_TOKEN = "128447108";
+    var META_PIXEL_ID = "1472113688375456";
     var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
     var EEA_UK_CH = [
         "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR",
@@ -99,12 +100,64 @@
     window.gtag("js", new Date());
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
 
+    // Meta Pixel (Parenty Website Pixel) for US-only Instagram/Meta conversion optimization
+    if (META_PIXEL_ID && !window.fbq) {
+        (function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = true;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            if (s && s.parentNode) s.parentNode.insertBefore(t, s);
+            else b.head.appendChild(t);
+        })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+        if (saved === "denied") {
+            window.fbq("consent", "revoke");
+        }
+        window.fbq("init", META_PIXEL_ID);
+        window.fbq("track", "PageView");
+    }
+
+    function trackStoreClick(store, placement, pageLang) {
+        window.dataLayer.push({
+            event: "store_click",
+            store: store,
+            page_lang: pageLang || document.documentElement.lang || "en",
+            placement: placement || "page"
+        });
+        if (typeof window.fbq === "function") {
+            window.fbq("track", "Lead", {
+                content_name: store,
+                content_category: placement || "page",
+                content_type: "app_download"
+            });
+            window.fbq("trackCustom", "StoreClick", {
+                store: store,
+                placement: placement || "page",
+                page_lang: pageLang || document.documentElement.lang || "en"
+            });
+        }
+    }
+
+    window.__parentyTrackStoreClick = trackStoreClick;
+
     function setConsent(value) {
         try {
             localStorage.setItem(CONSENT_KEY, value);
         } catch (e) {}
         var status = value === "granted" ? "granted" : "denied";
         window.gtag("consent", "update", consentPayload(status));
+        if (typeof window.fbq === "function") {
+            window.fbq("consent", status === "granted" ? "grant" : "revoke");
+        }
         window.dataLayer.push({
             event: "consent_updated",
             analytics_consent: status
@@ -159,12 +212,7 @@
                 if (store) {
                     var section = link.closest("section, nav, header, footer");
                     var placement = (section && (section.id || section.className.split(" ")[0])) || "page";
-                    window.dataLayer.push({
-                        event: "store_click",
-                        store: store,
-                        page_lang: pageLang,
-                        placement: placement
-                    });
+                    trackStoreClick(store, placement, pageLang);
                 }
             }
 
