@@ -8,6 +8,9 @@
     <meta name="theme-color" content="#faf8ff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0d0817" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="preload" as="image" href="../video/parenty-ad-poster.jpg" fetchpriority="high" />
     <script src="../analytics.js"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
     <script>
@@ -357,7 +360,7 @@
 
                 <div class="hero-visual">
                     <div class="phone video-phone" id="watch">
-                        <video src="../video/parenty-ad.mp4" poster="../video/parenty-ad-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Промо-відео додатка Parenty"></video>
+                        <video src="../video/parenty-ad.mp4" poster="../video/parenty-ad-poster.jpg" muted loop playsinline preload="none" width="540" height="960" aria-label="Промо-відео додатка Parenty"></video>
                         <button class="video-sound" type="button" aria-label="Увімкнути звук" aria-pressed="false">
                             <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
                         </button>
@@ -646,7 +649,7 @@
     </main>
 
     <!-- Phones: a download bar that appears after the hero and hides at the closing call to action -->
-    <a class="sticky-get" href="../get.html">
+    <a class="sticky-get" href="/get">
         <img src="../logo.png" alt="" width="32" height="32" />
         <span><strong>Parenty</strong>Безкоштовно на iPhone та Android</span>
         <span class="btn">Завантажити додаток</span>
@@ -741,13 +744,17 @@
             });
         });
         if (!reducedMotion && "IntersectionObserver" in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(({ target, isIntersecting }) => {
-                    if (isIntersecting) target.play().catch(() => {});
-                    else target.pause();
-                });
-            }, { threshold: 0.4 });
-            players.forEach(({ video }) => observer.observe(video));
+            const startVideoObserver = () => {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(({ target, isIntersecting }) => {
+                        if (isIntersecting) target.play().catch(() => {});
+                        else target.pause();
+                    });
+                }, { threshold: 0.4 });
+                players.forEach(({ video }) => observer.observe(video));
+            };
+            if (document.readyState === "complete") startVideoObserver();
+            else window.addEventListener("load", startVideoObserver, { once: true });
         }
 
         // Phones: show the download bar once the hero's store buttons scroll away, hide it at the closing call to action

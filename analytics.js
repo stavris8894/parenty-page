@@ -100,7 +100,22 @@
     window.gtag("js", new Date());
     window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
 
-    // Meta Pixel (Parenty Website Pixel) for US-only Instagram/Meta conversion optimization
+    // Meta Pixel (Parenty Website Pixel) for Instagram/Meta conversion optimization
+    var fbqReadyCallbacks = [];
+    window.__parentyFbqReady = false;
+    function markFbqReady() {
+        if (window.__parentyFbqReady) return;
+        window.__parentyFbqReady = true;
+        while (fbqReadyCallbacks.length) {
+            try { fbqReadyCallbacks.shift()(); } catch (e) {}
+        }
+    }
+    window.__parentyOnFbqReady = function (cb) {
+        if (typeof cb !== "function") return;
+        if (window.__parentyFbqReady) cb();
+        else fbqReadyCallbacks.push(cb);
+    };
+
     if (META_PIXEL_ID && !window.fbq) {
         (function (f, b, e, v, n, t, s) {
             if (f.fbq) return;
@@ -115,6 +130,8 @@
             t = b.createElement(e);
             t.async = true;
             t.src = v;
+            t.onload = markFbqReady;
+            t.onerror = markFbqReady;
             s = b.getElementsByTagName(e)[0];
             if (s && s.parentNode) s.parentNode.insertBefore(t, s);
             else b.head.appendChild(t);
@@ -124,6 +141,23 @@
         }
         window.fbq("init", META_PIXEL_ID);
         window.fbq("track", "PageView");
+    } else {
+        markFbqReady();
+    }
+
+    function isLikelyEeaUkCh() {
+        try {
+            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            if (!tz) return true;
+            if (tz.indexOf("Europe/") === 0) return true;
+            if (tz === "Asia/Nicosia" || tz === "Atlantic/Reykjavik" || tz === "Atlantic/Canary" ||
+                tz === "Atlantic/Madeira" || tz === "Atlantic/Azores" || tz === "Atlantic/Faroe") {
+                return true;
+            }
+            return false;
+        } catch (e) {
+            return true;
+        }
     }
 
     function trackStoreClick(store, placement, pageLang) {
@@ -170,7 +204,7 @@
         var declineBtn = document.getElementById("cookieDecline");
 
         if (banner) {
-            if (saved !== "granted" && saved !== "denied") {
+            if (saved !== "granted" && saved !== "denied" && isLikelyEeaUkCh()) {
                 banner.hidden = false;
             }
             if (acceptBtn) {
@@ -200,19 +234,38 @@
             if (decorated !== currentHref) anchor.setAttribute("href", decorated);
         });
 
-        // Push clean GTM Data Layer events for App Store / Google Play clicks and audience switches
+        // Push clean GTM Data Layer & Meta Pixel events for App Store / Google Play clicks and audience switches
         var pageLang = document.documentElement.lang || "en";
+        var isMobileUa = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "") ||
+            (/Macintosh/.test(navigator.userAgent || "") && navigator.maxTouchPoints > 1);
         document.addEventListener("click", function (event) {
             var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
             if (link) {
-                var href = link.getAttribute("href") || "";
+                var href = decorateStoreUrl(link.getAttribute("href") || "");
                 var store = null;
                 if (href.indexOf("apps.apple.com") !== -1) store = "app_store";
                 else if (href.indexOf("play.google.com") !== -1) store = "google_play";
                 if (store) {
-                    var section = link.closest("section, nav, header, footer");
-                    var placement = (section && (section.id || section.className.split(" ")[0])) || "page";
+                    if (link.dataset && link.dataset.storeNavPending === "1") {
+                        event.preventDefault();
+                        return;
+                    }
+                    var section = link.closest("section, nav, header, footer, main");
+                    var placement = (link.dataset && link.dataset.placement) ||
+                        (section && (section.id || section.className.split(" ")[0])) || "page";
                     trackStoreClick(store, placement, pageLang);
+
+                    // On mobile (especially iOS Instagram In-App Browser), Universal Links immediately suspend
+                    // the WebView before fbq("track", "Lead") finishes sending. Hold navigation ~220ms to flush.
+                    var unmodified = !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
+                    if (unmodified && (isMobileUa || link.getAttribute("target") !== "_blank")) {
+                        event.preventDefault();
+                        if (link.dataset) link.dataset.storeNavPending = "1";
+                        window.setTimeout(function () {
+                            if (link.dataset) delete link.dataset.storeNavPending;
+                            window.location.href = href;
+                        }, 220);
+                    }
                 }
             }
 
