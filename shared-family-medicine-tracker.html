@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Shared Family Medicine Tracker for Co-Parents, Grandparents &amp; Daycare | Parenty</title>
+    <meta name="description" content="Keep Mom, Dad, co-parents, grandparents, babysitters, and daycare synced live on your child's medicine doses and fevers — so no dose is ever missed or doubled." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d0817" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="canonical" href="https://parenty.uk/shared-family-medicine-tracker" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Parenty" />
+    <meta property="og:url" content="https://parenty.uk/shared-family-medicine-tracker" />
+    <meta property="og:title" content="Shared Family Medicine Tracker — Sync Parents, Grandparents &amp; Daycare" />
+    <meta property="og:description" content="Never text 'did you give her the medicine?' again. Every dose logged appears on every caregiver's phone immediately." />
+    <meta property="og:image" content="https://parenty.uk/og-image.png" />
+    <script src="analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Parenty: Shared Family Medicine Tracker",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "HealthApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://parenty.uk/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Parenty sync between iPhone and Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Parenty works across iPhone, iPad, Apple Watch, Android phones, and Wear OS — so one parent can use iPhone while the other or a grandparent uses Android, and both see every dose live."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I give temporary access to a babysitter, grandparent, or daycare?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Invite family members or caregivers by username or QR code, choose which children they can see, and see who logged every single dose in the shared history."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+    <style>
+        :root { --bg:#0d0817; --card:rgba(255,255,255,.06); --bd:rgba(201,181,255,.22); --txt:#f7f5ff; --mut:rgba(232,226,255,.80); --acc:#c9b5ff; }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(90% 35% at 50% 0%,rgba(124,58,237,.42),transparent 70%),var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+        .wrap{max-width:740px;margin:0 auto;padding:20px 18px 56px}
+        header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+        .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px}
+        .brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+        .nav-cta{padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#a6e9ff,#c9b5ff);color:#1a0d3b;font-weight:800;font-size:14px;text-decoration:none}
+        .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(139,224,255,.14);border:1px solid rgba(139,224,255,.35);color:#a6e9ff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+        h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+        h1 span{background:linear-gradient(90deg,#8be0ff,#c9b5ff,#f48ce0);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+        .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 12px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;flex:1;min-width:210px}
+        .btn.primary{background:linear-gradient(90deg,#a6e9ff,#c9b5ff);color:#1a0d3b}
+        .btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(201,181,255,.3)}
+        h2{font-size:24px;letter-spacing:-.02em;margin:30px 0 12px}
+        p{color:var(--mut);margin-bottom:14px}
+        .cards{display:grid;gap:12px;margin:18px 0 26px}
+        .card{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
+        .card h3{font-size:17px;margin-bottom:6px;color:#fff}
+        .related{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+        .related a{color:var(--acc);text-decoration:none;font-weight:600;margin-right:16px;display:inline-block;margin-bottom:8px}
+        footer{margin-top:28px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+        footer a{color:var(--acc);text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a href="/" class="brand"><img src="logo.png" alt="Parenty" width="34" height="34" fetchpriority="high" /><span>Parenty</span></a>
+        <a href="/winter" class="nav-cta">Get Free App</a>
+    </header>
+
+    <main>
+        <span class="pill">iPhone &amp; Android Live Sync</span>
+        <h1>“Did Anyone Give Her the Medicine?” — <span>Never Ask Again</span></h1>
+        <p class="lead">Whether you're taking overnight fever shifts with your partner, co-parenting across two homes, leaving your child with Grandma, or coordinating with daycare, Parenty keeps every caregiver on the exact same page.</p>
+
+        <div class="cta-row">
+            <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" class="btn primary" data-placement="seo_sync_ios">Download Free on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" class="btn secondary" data-placement="seo_sync_android">Get it on Google Play</a>
+        </div>
+
+        <h2>Built for Real Families &amp; Handoffs</h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Instant “Given By” Attribution</h3>
+                <p>See immediately that Dad logged 5 ml at 3:07 AM or Grandma gave the morning antibiotic at 8:15 AM — no missed texts or double doses.</p>
+            </div>
+            <div class="card">
+                <h3>Works Across iPhone &amp; Android</h3>
+                <p>Mixed-device households sync seamlessly in real time, plus Apple Watch and Wear OS support for quick wrist logging.</p>
+            </div>
+            <div class="card">
+                <h3>Dedicated Daycare &amp; Babysitter Sharing</h3>
+                <p>Grant scoped access by username or QR code for specific children and dates — carers log doses, meals, and naps without seeing your private family notes.</p>
+            </div>
+            <div class="card">
+                <h3>Private &amp; Ad-Free</h3>
+                <p>Protected with Face ID / fingerprint lock, encrypted cloud backup, zero ads, and we never sell your family's health data.</p>
+            </div>
+        </div>
+
+        <div class="cta-row" style="margin-top:24px">
+            <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" class="btn primary" data-placement="seo_sync_bottom_ios">Download Free on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" class="btn secondary" data-placement="seo_sync_bottom_android">Get it on Google Play</a>
+        </div>
+
+        <nav class="related" aria-label="Related Parenty guides">
+            <a href="/alternating-tylenol-motrin-schedule">Alternating Tylenol &amp; Motrin Guide (°F) →</a>
+            <a href="/alternating-paracetamol-ibuprofen-kids">Paracetamol &amp; Ibuprofen Guide (°C) →</a>
+            <a href="/baby-fever-log">Baby Fever Log &amp; Doctor PDF →</a>
+            <a href="/daycare.html">Parenty for Daycares →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <span>© <span id="year"></span> Parenty · Free on iPhone, iPad, Watch &amp; Android</span>
+        <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
+    </footer>
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

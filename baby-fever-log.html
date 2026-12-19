@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Baby &amp; Kids Fever Log App (°F &amp; °C Charts + Doctor PDF) | Parenty</title>
+    <meta name="description" content="Log your baby or toddler's fever temperatures in °F or °C, track symptoms alongside medicine doses, and export a 1-tap PDF report for your pediatrician. Free on iPhone &amp; Android." />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0d0817" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://connect.facebook.net" crossorigin />
+    <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
+    <link rel="canonical" href="https://parenty.uk/baby-fever-log" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Parenty" />
+    <meta property="og:url" content="https://parenty.uk/baby-fever-log" />
+    <meta property="og:title" content="Baby &amp; Kids Fever Log App — °F/°C Trend Charts &amp; 1-Tap Doctor PDF" />
+    <meta property="og:description" content="Record every temperature, symptom, and fever medicine in seconds — and walk into the pediatrician visit with a clean PDF timeline." />
+    <meta property="og:image" content="https://parenty.uk/og-image.png" />
+    <script src="analytics.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TK4KS8P7"></script>
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Parenty: Medicine & Fever Tracker",
+        "operatingSystem": "iOS, Android",
+        "applicationCategory": "HealthApplication",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "url": "https://parenty.uk/"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What should I include in a baby fever log for the pediatrician?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pediatricians typically ask for the exact temperature readings with timestamps, when the fever started, which fever medicines and doses were given, how the temperature responded, and accompanying symptoms such as cough, ear pain, rash, or hydration."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Parenty export a PDF fever and medicine report for the doctor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Parenty generates a clean 1-tap PDF and CSV report showing your child's fever curve, symptoms, and every medicine dose given so you can hand it to your doctor or urgent care."
+            }
+          }
+        ]
+      }
+    ]
+    </script>
+    <style>
+        :root { --bg:#0d0817; --card:rgba(255,255,255,.06); --bd:rgba(201,181,255,.22); --txt:#f7f5ff; --mut:rgba(232,226,255,.80); --acc:#c9b5ff; }
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:radial-gradient(90% 35% at 50% 0%,rgba(124,58,237,.42),transparent 70%),var(--bg);color:var(--txt);line-height:1.6;-webkit-font-smoothing:antialiased}
+        .wrap{max-width:740px;margin:0 auto;padding:20px 18px 56px}
+        header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;gap:12px}
+        .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:19px}
+        .brand img{width:34px;height:34px;border-radius:9px;background:#fff}
+        .nav-cta{padding:9px 16px;border-radius:999px;background:linear-gradient(90deg,#a6e9ff,#c9b5ff);color:#1a0d3b;font-weight:800;font-size:14px;text-decoration:none}
+        .pill{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(139,224,255,.14);border:1px solid rgba(139,224,255,.35);color:#a6e9ff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+        h1{font-size:clamp(30px,6vw,44px);line-height:1.1;letter-spacing:-.03em;margin-bottom:14px}
+        h1 span{background:linear-gradient(90deg,#8be0ff,#c9b5ff,#f48ce0);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+        .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 12px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;flex:1;min-width:210px}
+        .btn.primary{background:linear-gradient(90deg,#a6e9ff,#c9b5ff);color:#1a0d3b}
+        .btn.secondary{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(201,181,255,.3)}
+        h2{font-size:24px;letter-spacing:-.02em;margin:30px 0 12px}
+        p{color:var(--mut);margin-bottom:14px}
+        ul.checklist{list-style:none;display:grid;gap:10px;margin:16px 0 24px}
+        ul.checklist li{padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:#fff}
+        ul.checklist li span{color:var(--mut);display:block;font-size:14px;margin-top:3px}
+        .related{margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+        .related a{color:var(--acc);text-decoration:none;font-weight:600;margin-right:16px;display:inline-block;margin-bottom:8px}
+        footer{margin-top:28px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+        footer a{color:var(--acc);text-decoration:none}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <header>
+        <a href="/" class="brand"><img src="logo.png" alt="Parenty" width="34" height="34" fetchpriority="high" /><span>Parenty</span></a>
+        <a href="/winter" class="nav-cta">Get Free App</a>
+    </header>
+
+    <main>
+        <span class="pill">°F &amp; °C Fever Tracker</span>
+        <h1>Baby &amp; Toddler Fever Log — <span>Ready for the Pediatrician</span></h1>
+        <p class="lead">At 3 AM, every fever reading blurs together. Parenty logs temperatures in °F or °C, links them with symptoms and medicine doses, and turns the whole illness into a clean 1-tap Doctor PDF.</p>
+
+        <div class="cta-row">
+            <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" class="btn primary" data-placement="seo_fever_ios">Download Free on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" class="btn secondary" data-placement="seo_fever_android">Get it on Google Play</a>
+        </div>
+
+        <h2>What Your Pediatrician Will Ask (Automatically Tracked in Parenty)</h2>
+        <ul class="checklist">
+            <li><strong>Exact peak temperatures &amp; trend (°F / °C)</strong><span>See at a glance whether the fever is still spiking or finally breaking across multiple days and siblings.</span></li>
+            <li><strong>Every fever reducer &amp; dose time</strong><span>Track Acetaminophen (Tylenol / Paracetamol) and Ibuprofen (Motrin / Nurofen) right next to the temperature chart.</span></li>
+            <li><strong>Symptoms &amp; severity notes</strong><span>Record cough, runny nose, ear pain, lethargy, appetite, or rashes on a quick 1–5 scale with timestamps.</span></li>
+            <li><strong>Hands-free 3 AM Siri &amp; Android voice logging</strong><span>Just say “Log 101.8 for Emma in Parenty” while comforting your child in the dark.</span></li>
+            <li><strong>1-Tap Pediatrician PDF &amp; CSV Export</strong><span>Share a clean timeline with your doctor, GP, or urgent care in seconds — no scrolling through scattered texts.</span></li>
+        </ul>
+
+        <div class="cta-row" style="margin-top:24px">
+            <a href="https://apps.apple.com/app/parenty-medicine-tracker/id6757712692" class="btn primary" data-placement="seo_fever_bottom_ios">Download Free on App Store</a>
+            <a href="https://play.google.com/store/apps/details?id=cy.com.parenty" class="btn secondary" data-placement="seo_fever_bottom_android">Get it on Google Play</a>
+        </div>
+
+        <nav class="related" aria-label="Related Parenty guides">
+            <a href="/alternating-tylenol-motrin-schedule">Alternating Tylenol &amp; Motrin Guide (°F) →</a>
+            <a href="/alternating-paracetamol-ibuprofen-kids">Paracetamol &amp; Ibuprofen Guide (°C) →</a>
+            <a href="/shared-family-medicine-tracker">Shared Family Medicine Sync →</a>
+            <a href="/">Parenty Home →</a>
+        </nav>
+    </main>
+
+    <footer>
+        <span>© <span id="year"></span> Parenty · Free on iPhone, iPad, Watch &amp; Android</span>
+        <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
+    </footer>
+</div>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
