@@ -141,7 +141,7 @@ def text_units(source):
     spans = []
 
     def walk(node, inside_body):
-        if node.tag in OPAQUE or node.attrs.get("translate") == "no":
+        if node.tag in OPAQUE or node.attrs.get("translate") == "no" or "data-en-only" in node.attrs:
             return
         if node.tag in ("title",) or (inside_body and is_text_container(node, source)):
             # Split around icons (svg/img/video) so only the words are replaced
@@ -168,11 +168,18 @@ def text_units(source):
     return spans
 
 
+def strip_en_only(source):
+    return re.sub(r'\s*<div\b[^>]*\bdata-en-only\b[^>]*>.*?</div>', '', source, flags=re.S)
+
+
 def attr_units(source):
     """(start, end) spans of translatable attribute values and meta contents."""
     spans = []
+    en_only_ranges = [(m.start(), m.end()) for m in re.finditer(r'<div\b[^>]*\bdata-en-only\b[^>]*>.*?</div>', source, flags=re.S)]
+    def in_en_only(pos):
+        return any(a <= pos < b for a, b in en_only_ranges)
     for m in re.finditer(r'\s(%s)="([^"]*)"' % "|".join(TRANSLATABLE_ATTRS), source):
-        if re.search(r"[A-Za-z]", m.group(2)):
+        if re.search(r"[A-Za-z]", m.group(2)) and not in_en_only(m.start()):
             spans.append((m.start(2), m.end(2)))
     for m in re.finditer(r'<meta\s+(?:name|property)="([^"]+)"\s+content="([^"]*)"', source):
         if m.group(1) in TRANSLATABLE_META:
@@ -234,6 +241,7 @@ def relative_url(url, page_link=False):
 
 def localize(source, page, lang, translations):
     name, locale, direction = LANGUAGES[lang]
+    source = strip_en_only(source)
 
     # 1. Text and attributes, replaced from the end so earlier offsets stay valid
     attr_spans = set(attr_units(source))
