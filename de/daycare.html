@@ -173,6 +173,7 @@
         <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></symbol>
         <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
         <symbol id="i-qr" viewBox="0 0 24 24"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
         <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
         <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
         <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -284,6 +285,10 @@
                                 <p><strong>Am Computer?</strong><br>Scanne den Code mit der Handykamera, um Parenty zu laden.</p>
                             </div>
                         </div>
+                        <button class="qr-trigger share-daycare-btn" id="shareDaycareBtn" type="button">
+                            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+                            <span id="shareDaycareLabel">Mit deiner Kita teilen</span>
+                        </button>
                     </div>
                 </div>
 
@@ -347,7 +352,7 @@
                 </div>
                 <div class="spotlight-visual">
                     <div class="phone video-phone">
-                        <video src="../video/parenty-daycare-day-ad.mp4" poster="../video/parenty-daycare-day-ad-poster.jpg" muted loop playsinline preload="none" aria-label="Parenty Kita-Video: Die Kita trägt Emmas Mahlzeit, ihren Mittagsschlaf und eine erhöhte Temperatur ein, und ihr Elternteil sieht den ganzen Tag auf dem Handy"></video>
+                        <video src="../video/parenty-daycare-day-ad.mp4" poster="../video/parenty-daycare-day-ad-poster.jpg" muted loop playsinline preload="none" width="1080" height="1920" aria-label="Parenty Kita-Video: Die Kita trägt Emmas Mahlzeit, ihren Mittagsschlaf und eine erhöhte Temperatur ein, und ihr Elternteil sieht den ganzen Tag auf dem Handy"></video>
                         <button class="video-sound" type="button" aria-label="Ton einschalten" aria-pressed="false">
                             <svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg>
                         </button>
@@ -450,7 +455,7 @@
                     </div>
                     <div class="plan premium">
                         <h3>Parenty Betreuung</h3>
-                        <p class="plan-price">9,99 € im Monat oder 99,99 € im Jahr</p>
+                        <p class="plan-price">Monats- oder Jahresabo</p>
                         <ul class="checklist">
                             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Alles aus Kostenlos</li>
                             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>So viele Familien, wie du betreust</li>
@@ -620,6 +625,27 @@
                 });
             }, { threshold: 0.4 });
             players.forEach(({ video }) => observer.observe(video));
+        }
+
+        // Share button for parents to send the daycare overview to their nursery/carer
+        const shareDaycareBtn = document.getElementById("shareDaycareBtn");
+        const shareDaycareLabel = document.getElementById("shareDaycareLabel");
+        if (shareDaycareBtn && shareDaycareLabel) {
+            const defaultLabel = shareDaycareLabel.textContent;
+            shareDaycareBtn.addEventListener("click", async () => {
+                const shareUrl = window.location.origin + window.location.pathname;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: document.title, url: shareUrl });
+                        return;
+                    } catch (e) {}
+                }
+                try {
+                    await navigator.clipboard.writeText(shareUrl);
+                    shareDaycareLabel.textContent = "Link kopiert!";
+                    window.setTimeout(() => { shareDaycareLabel.textContent = defaultLabel; }, 2200);
+                } catch (e) {}
+            });
         }
 
         // Phones: show the download bar once the hero's store buttons scroll away, hide it at the closing call to action

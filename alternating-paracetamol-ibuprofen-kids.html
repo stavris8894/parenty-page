@@ -86,6 +86,22 @@
         .cards{display:grid;gap:12px;margin:18px 0 26px}
         .card{padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--bd)}
         .card h3{font-size:17px;margin-bottom:6px;color:#fff}
+        .calc{margin:22px 0 28px;padding:20px;border-radius:20px;background:var(--card2);border:1px solid rgba(139,224,255,.32)}
+        .calc-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+        .calc-head h2{margin:0;font-size:20px;color:#fff}
+        .calc-now{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--bd);color:var(--acc);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+        .calc-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:14px}
+        @media(min-width:620px){.calc-grid{grid-template-columns:1.45fr 1fr 1fr}}
+        .calc-field label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:6px}
+        .calc-field input,.calc-field select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:#1a132c;color:#fff;font:inherit;font-size:15px;color-scheme:dark}
+        .calc-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:4px}
+        .calc-out{padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+        .calc-out.primary{border-color:rgba(134,239,172,.4);background:rgba(76,217,100,.08)}
+        .calc-out .lbl{font-size:12px;color:var(--mut);margin-bottom:4px;font-weight:600}
+        .calc-out .time{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
+        .calc-out .hint{font-size:12.5px;color:var(--mut);margin-top:4px}
+        .calc-foot{margin-top:12px;font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+        .calc-foot a{color:var(--ice);font-weight:700;text-decoration:none}
         .faq details{padding:15px 16px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:10px}
         .faq summary{font-weight:700;color:#fff;cursor:pointer}
         .faq p{margin:10px 0 0;font-size:14.5px}
@@ -115,6 +131,50 @@
         <div class="disclaimer">
             <strong>Medical note:</strong> Follow NHS / GP / pharmacist advice before combining or alternating Paracetamol and Ibuprofen, and always check the age/weight dose on the bottle. Parenty is a medicine log and reminder tool, not medical advice.
         </div>
+
+        <section class="calc" aria-label="Next allowed dose time calculator">
+            <div class="calc-head">
+                <h2>Next Allowed Dose Time Calculator</h2>
+                <button type="button" class="calc-now" id="calcNow">Use current time</button>
+            </div>
+            <div class="calc-grid">
+                <div class="calc-field">
+                    <label for="calcMed">Medicine just given</label>
+                    <select id="calcMed">
+                        <option value="paracetamol">Paracetamol (Calpol)</option>
+                        <option value="ibuprofen">Ibuprofen (Nurofen)</option>
+                    </select>
+                </div>
+                <div class="calc-field">
+                    <label for="calcTime">Time given</label>
+                    <input type="time" id="calcTime" value="21:00" />
+                </div>
+                <div class="calc-field">
+                    <label for="calcInterval">Bottle / GP interval</label>
+                    <select id="calcInterval">
+                        <option value="4">Every 4 hours</option>
+                        <option value="6" selected>Every 6 hours</option>
+                        <option value="8">Every 8 hours</option>
+                    </select>
+                </div>
+            </div>
+            <div class="calc-results" aria-live="polite">
+                <div class="calc-out primary">
+                    <div class="lbl" id="outSameLabel">Next Paracetamol (Calpol) allowed</div>
+                    <div class="time" id="outSameTime">03:00</div>
+                    <div class="hint">Too early before this time · check daily max on bottle</div>
+                </div>
+                <div class="calc-out">
+                    <div class="lbl" id="outAltLabel">If alternating · next Ibuprofen (Nurofen) slot</div>
+                    <div class="time" id="outAltTime">00:00</div>
+                    <div class="hint">3-hour stagger (only if advised by your GP or pharmacist)</div>
+                </div>
+            </div>
+            <div class="calc-foot">
+                <span>Rather not do 3 AM maths on a notepad?</span>
+                <a href="/get" data-placement="seo_paracetamol_calc">Track automatically in Parenty (Free) →</a>
+            </div>
+        </section>
 
         <h2>Example Logged Timeline (When Advised by Your GP)</h2>
         <div class="table-wrap">
@@ -178,6 +238,49 @@
         <span><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></span>
     </footer>
 </div>
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+(function () {
+    var medEl = document.getElementById("calcMed");
+    var timeEl = document.getElementById("calcTime");
+    var intEl = document.getElementById("calcInterval");
+    var nowBtn = document.getElementById("calcNow");
+    var sameLbl = document.getElementById("outSameLabel");
+    var sameOut = document.getElementById("outSameTime");
+    var altLbl = document.getElementById("outAltLabel");
+    var altOut = document.getElementById("outAltTime");
+    if (!medEl || !timeEl || !intEl) return;
+
+    function fmt24(totalMins) {
+        var m = ((totalMins % 1440) + 1440) % 1440;
+        var h = Math.floor(m / 60);
+        var min = m % 60;
+        return String(h).padStart(2, "0") + ":" + String(min).padStart(2, "0");
+    }
+    function setNow() {
+        var d = new Date();
+        timeEl.value = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+        render();
+    }
+    function render() {
+        var parts = (timeEl.value || "21:00").split(":");
+        var base = (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+        var hrs = parseInt(intEl.value, 10) || 6;
+        var isPara = medEl.value === "paracetamol";
+        sameLbl.textContent = "Next " + (isPara ? "Paracetamol (Calpol)" : "Ibuprofen (Nurofen)") + " allowed";
+        altLbl.textContent = "If alternating · next " + (isPara ? "Ibuprofen (Nurofen)" : "Paracetamol (Calpol)") + " slot";
+        sameOut.textContent = fmt24(base + hrs * 60);
+        altOut.textContent = fmt24(base + 180);
+    }
+    medEl.addEventListener("change", function () {
+        intEl.value = medEl.value === "ibuprofen" ? "6" : "4";
+        render();
+    });
+    timeEl.addEventListener("input", render);
+    intEl.addEventListener("change", render);
+    nowBtn.addEventListener("click", setNow);
+    render();
+})();
+</script>
 </body>
 </html>

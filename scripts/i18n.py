@@ -52,7 +52,7 @@ TRANSLATABLE_META = ("description", "og:title", "og:description", "og:image:alt"
 JSON_LD_KEYS = ("name", "description", "text")
 JSON_LD_SKIP_TYPES = ("Person", "Organization")  # names of people and the company stay as they are
 # Strings the page script writes into the page (button labels).
-SCRIPT_STRINGS = ("Turn sound on", "Turn sound off", "Switch to light theme", "Switch to dark theme")
+SCRIPT_STRINGS = ("Turn sound on", "Turn sound off", "Switch to light theme", "Switch to dark theme", "Link copied!")
 # Elements whose content is never text to translate.
 OPAQUE = {"svg", "script", "style", "video", "picture", "img", "source", "use", "path"}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "use", "path", "circle", "rect"}
