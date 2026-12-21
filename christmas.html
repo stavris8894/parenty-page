@@ -91,7 +91,7 @@
         header {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: center;
             margin-bottom: 18px;
         }
         .brand {
@@ -110,29 +110,6 @@
             border-radius: 9px;
             background: #fff;
             display: block;
-        }
-        .unit-toggle {
-            display: inline-flex;
-            gap: 4px;
-            padding: 3px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-        }
-        .unit-toggle button {
-            border: 0;
-            background: transparent;
-            color: var(--muted);
-            font: inherit;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 5px 10px;
-            border-radius: 999px;
-            cursor: pointer;
-        }
-        .unit-toggle button[aria-pressed="true"] {
-            background: rgba(255, 206, 115, 0.22);
-            color: var(--gold);
         }
 
         .hero { text-align: center; }
@@ -503,10 +480,6 @@
                 <img src="logo.png" alt="Parenty" width="34" height="34" fetchpriority="high" />
                 <span>Parenty</span>
             </a>
-            <div class="unit-toggle" role="group" aria-label="Region format">
-                <button type="button" id="btnUs" aria-pressed="false">°F · US</button>
-                <button type="button" id="btnInt" aria-pressed="true">°C · UK/EU</button>
-            </div>
         </header>
 
         <main class="hero">
@@ -710,7 +683,7 @@
                 var params = new URLSearchParams(window.location.search);
                 var r = (params.get("region") || "").toLowerCase();
                 if (r === "us") return true;
-                if (r === "uk" || r === "eu" || r === "au" || r === "intl") return false;
+                if (r === "uk" || r === "eu" || r === "au" || r === "ca" || r === "intl") return false;
                 var campaign = ((params.get("utm_campaign") || "") + " " + (params.get("utm_content") || "")).toLowerCase();
                 if (/(^|[_-])us([_-]|$)/.test(campaign)) return true;
                 try {
@@ -718,12 +691,23 @@
                     if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau)|Pacific\/Honolulu|US\/)/.test(tz)) {
                         return true;
                     }
+                    if (tz) return false;
+                } catch (e) {}
+                try {
+                    var langs = (navigator.languages && navigator.languages.length)
+                        ? navigator.languages
+                        : [navigator.language || ""];
+                    for (var i = 0; i < langs.length; i++) {
+                        var lang = (langs[i] || "").toLowerCase();
+                        if (!lang) continue;
+                        if (/-us$/.test(lang)) return true;
+                        if (/-(gb|au|ca|nz|ie|de|fr|es|it|pt|nl|pl|cs|da|el|tr|ru|uk|he|iw|ar)$/.test(lang)) return false;
+                        break;
+                    }
                 } catch (e) {}
                 return false;
             }
 
-            var btnUs = document.getElementById("btnUs");
-            var btnInt = document.getElementById("btnInt");
             function applyRegion(mode) {
                 var c = COPY[mode === "us" ? "us" : "intl"];
                 document.getElementById("heroTitle").innerHTML = c.title;
@@ -737,12 +721,8 @@
                 document.getElementById("b2Title").textContent = c.b2Title;
                 document.getElementById("b4Title").textContent = c.b4Title;
                 document.getElementById("closeSub").textContent = c.closeSub;
-                btnUs.setAttribute("aria-pressed", String(mode === "us"));
-                btnInt.setAttribute("aria-pressed", String(mode !== "us"));
             }
 
-            btnUs.addEventListener("click", function () { applyRegion("us"); });
-            btnInt.addEventListener("click", function () { applyRegion("intl"); });
             applyRegion(detectUs() ? "us" : "intl");
         })();
     </script>
