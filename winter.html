@@ -529,6 +529,10 @@
                 var campaign = ((params.get("utm_campaign") || "") + " " + (params.get("utm_content") || "")).toLowerCase();
                 if (/(^|[_-])us([_-]|$)/.test(campaign)) return true;
                 try {
+                    var cm = document.cookie.match(/(?:^|;\s*)parenty_country=([A-Z]{2})/);
+                    if (cm && cm[1] !== "XX" && cm[1] !== "T1") return cm[1] === "US";
+                } catch (e) {}
+                try {
                     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
                     if (/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau)|Pacific\/Honolulu|US\/)/.test(tz)) {
                         return true;
